@@ -1,6 +1,43 @@
 # OpenClash Loon Rules
 
+## 项目与订阅总目录
+
+**整套分流**　按客户端选一个入口。Stash 和 OpenClash 需要主配置已有奶昔同名策略组，并预留 `wallet` 给覆写添加。覆写会替换原分流规则和规则集。
+
+| 客户端 | 订阅或配置 | 使用说明 |
+| --- | --- | --- |
+| Stash | [覆写链接](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride) | [导入覆写](#stash-覆写) |
+| OpenClash | [覆写模块链接](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Nexitally.conf) | [导入模块](#openclash-module) |
+| Loon | [远程配置示例](https://raw.githubusercontent.com/qjw951215-collab/Loon-Rules/main/Remote.txt) · [本地规则](https://raw.githubusercontent.com/qjw951215-collab/Loon-Rules/main/Loon-Rule.txt) | [选择一种方式](https://github.com/qjw951215-collab/Loon-Rules) |
+
+**单项规则**　只想补充某一项功能时，复制对应客户端的链接。已启用整套分流的用户，请先检查是否重复添加同名组或规则。
+
+| 功能 | Stash | Shadowrocket |
+| --- | --- | --- |
+| Siri、ChatGPT 与 Apple | [覆写](https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverride) · [说明](https://github.com/qjw951215-collab/Apple-ai) | [模块](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.sgmodule) · [说明](https://github.com/qjw951215-collab/Shadowrocket-AI) |
+| [钱包分流](https://github.com/qjw951215-collab/stable-wallet-rules) | [覆写](https://raw.githubusercontent.com/qjw951215-collab/stable-wallet-rules/stash/wallet-auto.stoverride) | [模块](https://raw.githubusercontent.com/qjw951215-collab/stable-wallet-rules/shadowrocket/wallet.srmodule) |
+| [去广告](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock) | [覆写](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-Stash-AdBlock/main/AdBlockLite.stoverride) | [模块](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-Stash-AdBlock/main/AdBlockLite.sgmodule) |
+| [国内直连](https://github.com/qjw951215-collab/Shadowrocket-CN) | [规则集](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-CN/main/ChinaDirect.yaml) | [模块](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-CN/main/ChinaDirect.sgmodule) |
+| [TikTok](https://github.com/qjw951215-collab/shadowrocket-tiktok) | [覆写（仅限无同名组）](https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.stoverride) | [模块](https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.srmodule) |
+
+AdGuard Home 可单独订阅[去广告清单](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-Stash-AdBlock/main/AdGuardHome.txt)。
+
+**维护规则**　[Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 每天计划从 [Shadowrocket-AI](https://github.com/qjw951215-collab/Shadowrocket-AI)、[stable-wallet-rules](https://github.com/qjw951215-collab/stable-wallet-rules)（`stash` 分支）、[Shadowrocket-Stash-AdBlock](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock) 和 [Shadowrocket-CN](https://github.com/qjw951215-collab/Shadowrocket-CN) 拉取规则。本仓库每 6 小时检查一次 Loon 的更新，校验通过后发布给 Stash 和 OpenClash。
+
+[查看 Loon 同步记录](https://github.com/qjw951215-collab/Loon-Rules/actions/workflows/sync.yml) · [查看本仓库同步记录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules/actions/workflows/sync.yml)
+
+**工具与应用**
+
+- [订阅转换器](https://github.com/qjw951215-collab/Adaptive-Subscriptions) · 合并 Clash / Mihomo 配置，按需补充策略组。
+- [Stash 磁贴](https://github.com/qjw951215-collab/Stash-Cards) · 查看服务连通性、节点和出口地区。
+- [LibreTV iOS](https://github.com/qjw951215-collab/LibreTV-iOS) · iPhone 和 iPad 视频播放器。
+- [华为与荣耀谷歌安装器](https://github.com/qjw951215-collab/Huawei-Honor-Google-Installer) · Android 谷歌服务安装工具。
+
+---
+
 把 [Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 同步为 OpenClash（Mihomo）规则集。原 Loon 仓库不改，机场订阅不公开。
+
+<a id="openclash-module"></a>
 
 ## 奶昔原订阅直接覆写（单链接）
 
