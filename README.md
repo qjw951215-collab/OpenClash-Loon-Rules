@@ -12,7 +12,7 @@
    到 OpenClash 的「覆写模块」添加「订阅链接」，匹配配置填 **`/etc/openclash/config/OpenClash-Loon-Base.yaml`**（以实际上传的完整路径为准），不要选 `all`。只对这份配置启用本模块，避免与其他整表覆写叠加。保存、选用主配置后重启 OpenClash。
 3. 策略组选择真正的机场节点。若机场返回需在后台开启「订阅获取」的提示，先开启后再下载。路由器仍使用原有 DNS 和插件设置。
 
-覆写仅注入 `rule-providers` 和 `rules`，不改节点订阅、组名、图标或出口选择。覆写文件含 28 个规则集的引用与完整顺序、两个 GEOIP 和最终兜底；规则数据由 Mihomo 定期刷新。所有组从同一个机场手动选节点；`wallet` 独立，`🎯Direct` 默认直连。
+覆写仅注入 `rule-providers` 和 `rules`，不改节点订阅、组名、图标或出口选择。覆写文件含 28 个规则集的引用与完整顺序、两个 GEOIP 和最终兜底；未命中时走 `Proxies`，不再需要 `✈️Final`。原 Loon 仓库的兜底不改。规则数据由 Mihomo 定期刷新。所有组从同一个机场手动选节点；`wallet` 独立，`🎯Direct` 默认直连。
 
 ## Stash 覆写
 
@@ -20,7 +20,7 @@
 https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride
 ```
 
-在 Stash「覆写 → ＋ → 从 URL 添加」使用上面这条，不要导入 OpenClash 的 `.conf`。此覆写与 OpenClash 共享同一套规则，只替换规则列表，不创建或覆盖策略组，不更改节点与图标。主配置须已有同名策略组（包括小写 `wallet`、`🎯Direct` 和 `✈️Final`）；可以搭配已含 23 个组的无规则主配置。启用时不要和其他整表分流覆写叠加。 [Stash 覆写格式](https://stash.wiki/en/configuration/override)
+在 Stash「覆写 → ＋ → 从 URL 添加」使用上面这条，不要导入 OpenClash 的 `.conf`。此覆写与 OpenClash 共享同一套规则，只替换规则列表，不创建或覆盖策略组，不更改节点与图标。主配置须已有同名策略组（包括小写 `wallet`、`🎯Direct` 和 `Proxies`）；可以搭配已含 22 个组的无规则主配置。启用时不要和其他整表分流覆写叠加。 [Stash 覆写格式](https://stash.wiki/en/configuration/override)
 
 ## 同步与验证
 

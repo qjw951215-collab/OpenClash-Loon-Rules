@@ -5,7 +5,7 @@ ROOT=pathlib.Path(__file__).resolve().parent
 OWNER='qjw951215-collab'
 UPSTREAM=f'https://api.github.com/repos/{OWNER}/Loon-Rules/commits/main'
 RAW=f'https://raw.githubusercontent.com/{OWNER}/Loon-Rules'
-GROUPS='Proxies Netflix HBO DisneyPlus YouTube Bahamut Bilibili MyTVSuper AI Telegram Crypto Steam Epic Xbox PlayStation Microsoft Scholar Apple Google Tiktok 🎯Direct ✈️Final wallet'.split()
+GROUPS='Proxies Netflix HBO DisneyPlus YouTube Bahamut Bilibili MyTVSuper AI Telegram Crypto Steam Epic Xbox PlayStation Microsoft Scholar Apple Google Tiktok 🎯Direct wallet'.split()
 TARGETS=set(GROUPS+['DIRECT','REJECT'])
 ICONS=json.loads((ROOT/'icons.json').read_text())
 assert set(ICONS)==set(GROUPS)
@@ -13,6 +13,7 @@ DOMAIN={'DOMAIN','DOMAIN-SUFFIX','DOMAIN-KEYWORD','DOMAIN-WILDCARD'}
 IPS={'IP-CIDR':4,'IP-CIDR6':6}
 FIXED_GEO=[('GEOIP','CN','DIRECT','no-resolve'),('GEOIP','CN','🎯Direct')]
 FINAL=('FINAL','✈️Final')
+OUTBOUND_FALLBACK='Proxies'
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'loon-openclash-rule-sync'}),timeout=30) as r:
         data=r.read(5_000_001)
@@ -77,7 +78,7 @@ def render(chunks,url,fixture=None,source_prefix=None,auth=None):
         cfg += ['  '+name+':','    type: http','    behavior: classical','    format: text','    proxy: DIRECT','    path: ./rule_provider/loon-bridge-'+name+'.list','    interval: 3600','    url: '+q(f'{base}/rules/{name}.list')]
     cfg+=['rules:']
     cfg+=['  - '+q('RULE-SET,'+c['name']+','+c['target']) for c in chunks]
-    cfg+=['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q('MATCH,✈️Final')]
+    cfg+=['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q(f'MATCH,{OUTBOUND_FALLBACK}')]
     return '\n'.join(cfg)+'\n'
 def split_profile(text):
     base, routes = text.split('rule-providers:\n', 1)
@@ -103,7 +104,7 @@ def render_stash(chunks):
         ]
     cfg += ['rules: #!replace']
     cfg += ['  - '+q('RULE-SET,loon-stash-'+c['name']+','+c['target']) for c in chunks]
-    cfg += ['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q('MATCH,✈️Final')]
+    cfg += ['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q(f'MATCH,{OUTBOUND_FALLBACK}')]
     return '\n'.join(cfg)+'\n'
 
 def main():

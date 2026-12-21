@@ -46,7 +46,7 @@ def verify_stash(chunks):
         assert p['behavior']=='classical' and p['format']=='text' and p['interval']==3600
         assert p['url']==f'https://raw.githubusercontent.com/{build.OWNER}/OpenClash-Loon-Rules/main/rules/{name}.list'
     expected=[f"RULE-SET,{prefix+c['name']},{c['target']}" for c in chunks]
-    assert stash['rules']==expected+['GEOIP,CN,DIRECT,no-resolve','GEOIP,CN,🎯Direct','MATCH,✈️Final']
+    assert stash['rules']==expected+['GEOIP,CN,DIRECT,no-resolve','GEOIP,CN,🎯Direct',f'MATCH,{build.OUTBOUND_FALLBACK}']
     print(f"Stash YAML verified: {len(chunks)} cited rule providers, matching rule order; base groups and nodes untouched.")
 
 def verify(binary,mmdb):
@@ -112,7 +112,7 @@ def verify(binary,mmdb):
                     assert total==manifest['provider_entries']
                     rules=download(base+'/rules')['rules']
                     assert [(r['payload'],r['proxy']) for r in rules[:-3]]==[(c['name'],c['target']) for c in chunks]
-                    assert [r['proxy'] for r in rules[-3:]]==['DIRECT','🎯Direct','✈️Final']
+                    assert [r['proxy'] for r in rules[-3:]]==['DIRECT','🎯Direct',build.OUTBOUND_FALLBACK]
                 retry(providers)
                 retry(lambda:expect(state['nodes']))
                 before=state['node_requests']; state['nodes']=('Fixture-B','Fixture-C')

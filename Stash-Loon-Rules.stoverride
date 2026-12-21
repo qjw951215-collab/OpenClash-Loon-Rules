@@ -172,4 +172,4 @@ rules: #!replace
   - "RULE-SET,loon-stash-28-Direct,🎯Direct"
   - "GEOIP,CN,DIRECT,no-resolve"
   - "GEOIP,CN,🎯Direct"
-  - "MATCH,✈️Final"
+  - "MATCH,Proxies"

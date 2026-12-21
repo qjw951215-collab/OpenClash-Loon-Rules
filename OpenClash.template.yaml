@@ -104,10 +104,6 @@ proxy-groups:
     use: [airport]
     icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Direct.png"
     proxies: [DIRECT]
-  - name: "✈️Final"
-    type: select
-    use: [airport]
-    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Final.png"
   - name: "wallet"
     type: select
     use: [airport]
