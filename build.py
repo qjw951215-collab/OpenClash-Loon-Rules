@@ -84,6 +84,28 @@ def split_profile(text):
     overrides = ('rule-providers!:\n' + routes).replace('\nrules:\n','\nrules!:\n',1)
     return base, '# OpenClash local/HTTP overwrite module. Bind to OpenClash-Loon-Base.yaml only.\n[YAML]\n' + overrides
 
+def render_stash(chunks):
+    """Stash-only routing overlay. Keep base node providers and groups untouched."""
+    q=lambda s:json.dumps(s,ensure_ascii=False)
+    cfg = [
+        'name: Loon 分流 · Stash',
+        'desc: 同步 Loon 分流，只替换规则，不修改机场、节点或策略组。',
+        'rule-providers:',
+    ]
+    for c in chunks:
+        name=c['name']
+        cfg += [
+            '  loon-stash-'+name+':',
+            '    behavior: classical',
+            '    format: text',
+            '    url: '+q(f'https://raw.githubusercontent.com/{OWNER}/OpenClash-Loon-Rules/main/rules/{name}.list'),
+            '    interval: 3600',
+        ]
+    cfg += ['rules: #!replace']
+    cfg += ['  - '+q('RULE-SET,loon-stash-'+c['name']+','+c['target']) for c in chunks]
+    cfg += ['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q('MATCH,✈️Final')]
+    return '\n'.join(cfg)+'\n'
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source',type=pathlib.Path)
@@ -120,6 +142,7 @@ def main():
     base,module=split_profile(render(chunks,'https://replace-me.invalid/private-subscription'))
     write(ROOT/'OpenClash.template.yaml',base)
     write(ROOT/'OpenClash-Loon-Rules.conf',module)
+    write(ROOT/'Stash-Loon-Rules.stoverride',render_stash(chunks))
     write(ROOT/'conversion-report.tsv','行号\tLoon 原值\t等价网段（主机位归零）\n'+''.join(f'{i}\t{old}\t{new}\n' for i,old,new in normalized))
     out={'upstream_commit':sha,'routing_entries':len(rows),'rule_providers':len(chunks),'provider_entries':sum(len(c['records']) for c in chunks),'by_type':dict(collections.Counter(r[0] for r in rows)),'unconverted':0,'normalized_networks':len(normalized)}
     write(ROOT/'manifest.json',json.dumps(out,ensure_ascii=False,indent=2)+'\n')

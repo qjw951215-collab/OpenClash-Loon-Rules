@@ -14,6 +14,14 @@
 
 覆写仅注入 `rule-providers` 和 `rules`，不改节点订阅、组名、图标或出口选择。覆写文件含 28 个规则集的引用与完整顺序、两个 GEOIP 和最终兜底；规则数据由 Mihomo 定期刷新。所有组从同一个机场手动选节点；`wallet` 独立，`🎯Direct` 默认直连。
 
+## Stash 覆写
+
+```text
+https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride
+```
+
+在 Stash「覆写 → ＋ → 从 URL 添加」使用上面这条，不要导入 OpenClash 的 `.conf`。此覆写与 OpenClash 共享同一套规则，只替换规则列表，不创建或覆盖策略组，不更改节点与图标。主配置须已有同名策略组（包括小写 `wallet`、`🎯Direct` 和 `✈️Final`）；可以搭配已含 23 个组的无规则主配置。启用时不要和其他整表分流覆写叠加。 [Stash 覆写格式](https://stash.wiki/en/configuration/override)
+
 ## 同步与验证
 
 - GitHub Actions 每 6 小时检查 Loon 最新版本；先转换，再通过 OpenClash 覆写引擎与 Mihomo 验证，然后才发布。规则结构不兼容时保留上一版并生成报告。
