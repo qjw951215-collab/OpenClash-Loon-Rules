@@ -2,7 +2,19 @@
 
 把 [Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 同步为 OpenClash（Mihomo）规则集。原 Loon 仓库不改，机场订阅不公开。
 
-## 两份文件分别导入
+## 奶昔原订阅直接覆写（单链接）
+
+```text
+https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Nexitally.conf
+```
+
+在 OpenClash 正常添加奶昔 Clash/Mihomo 配置。打开「覆写模块 → 添加新模块 → 订阅链接」，粘贴上方地址，仅匹配这份机场配置。停用其他整表规则覆写，启用并重启。不要同时使用下方模板方案。停用本模块并重启即可恢复机场规则。
+
+- 适用于含 Proxies、AI、🎯Direct、✈️Final 等原有 22 组且没有 wallet 的奶昔原配置。模块追加 wallet 手选组，保留节点、已有策略组及图标和 DNS。请在面板里为 AI、wallet 各选节点。若已有 wallet 或组名不同，请勿直接套用。
+- 整体替换 rules 和 rule-providers。01-AI 优先，03-Proxies（推送）与 04-Apple 固定 DIRECT，不跟随 Apple 组。兜底为 ✈️Final。28 份列表复用仓库同步结果，每小时检查更新。未添加 SOCKS5。
+- 需要支持 [YAML] 强制覆盖及数组追加的 OpenClash 版本。更新机场后若组名改变，请先核对引用。
+
+## 另一种方式：两份文件分别导入
 
 1. **主配置 YAML**：[公开模板](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/OpenClash.template.yaml)只有策略组、原图标和一个节点订阅占位地址。把私下拿到的实际配置保存为 `OpenClash-Loon-Base.yaml`，从「配置文件管理」导入。主配置不含 `rules` 或 `rule-providers`；不要单独切换启用。
 2. **覆写模块订阅**：
