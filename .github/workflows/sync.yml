@@ -42,7 +42,7 @@ jobs:
       - name: Publish verified rule changes
         shell: bash
         run: |
-          git add rules/ conversion-report.tsv manifest.json OpenClash.template.yaml OpenClash-Loon-Rules.conf Stash-Loon-Rules.stoverride
+          git add rules/ conversion-report.tsv manifest.json OpenClash.template.yaml Nexitally.conf Stash-Loon-Rules.stoverride
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

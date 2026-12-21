@@ -19,14 +19,17 @@ def merge(home,base,module):
     cmd=[ruby,'-ryaml','-rjson','-rripper','-r',engine,'-e']
     inspect='puts JSON.generate(YAML.load_file(ARGV[0]))'
     before=json.loads(subprocess.check_output(cmd+[inspect,str(cfg_file)],text=True))
-    assert 'rules' not in before and 'rule-providers' not in before
+    assert before['rules']==['MATCH,DIRECT']
     run=subprocess.run(cmd+['YAML.overwrite_run(ARGV[0],ARGV[1])',str(cfg_file),str(manifest)],capture_output=True,text=True,check=True)
     assert '[Error]' not in run.stdout,run.stdout
     after=json.loads(subprocess.check_output(cmd+[inspect,str(cfg_file)],text=True))
-    assert set(after)-set(before)=={'rules','rule-providers'}
-    assert {k:after[k] for k in before}==before
+    assert set(after)==set(before)
+    assert all(after[k]==before[k] for k in before if k not in ('proxy-groups','rules','rule-providers'))
+    assert after['proxy-groups'][:-1]==before['proxy-groups']
+    assert after['rules'][2:4]==['RULE-SET,03-Proxies,DIRECT','RULE-SET,04-Apple,DIRECT']
+    assert after['rules'][-1]=='MATCH,✈️Final' and 'old' not in after['rule-providers']
     all_groups={g['name']:g for g in after['proxy-groups']}
-    assert {n:g['icon'] for n,g in all_groups.items()}==build.ICONS
+    assert {n:g['icon'] for n,g in all_groups.items() if n!='✈️Final'}==build.ICONS
     return cfg_file
 
 def verify_stash(chunks):
@@ -77,6 +80,9 @@ def verify(binary,mmdb):
         source=f'http://127.0.0.1:{server.server_port}'
         cfg=build.render(chunks,source+'/nodes.yaml',fixture=True,source_prefix=source,auth=(api,'fixture-test')).replace('mixed-port: 7890','mixed-port: 0')
         base,module=build.split_profile(cfg)
+        start=base.index('  - name: "wallet"')
+        base=base[:start]+'  - name: "✈️Final"\n    type: select\n    proxies: [Proxies]\n'+base[start:].split('\n',4)[4]
+        base+='rules: ["MATCH,DIRECT"]\nrule-providers: {old: {}}\n'
         path=merge(home,base,module)
         cmd=[str(binary),'-d',str(home),'-f',str(path)]
         lint=subprocess.run(cmd+['-t'],capture_output=True,text=True,timeout=30)
@@ -93,7 +99,7 @@ def verify(binary,mmdb):
                         if name=='🎯Direct':
                             expected=['DIRECT']+expected
                             assert selector['now']=='DIRECT', selector
-                        assert found==expected,(name,found,expected)
+                        assert (sorted(found)==sorted(expected) if name=="wallet" else found==expected),(name,found,expected)
                 def retry(fn):
                     last=None
                     for _ in range(120):
@@ -111,8 +117,8 @@ def verify(binary,mmdb):
                         total+=count
                     assert total==manifest['provider_entries']
                     rules=download(base+'/rules')['rules']
-                    assert [(r['payload'],r['proxy']) for r in rules[:-3]]==[(c['name'],c['target']) for c in chunks]
-                    assert [r['proxy'] for r in rules[-3:]]==['DIRECT','🎯Direct',build.OUTBOUND_FALLBACK]
+                    assert [(r['payload'],r['proxy']) for r in rules[:-3]]==[(c['name'],'DIRECT' if c['name'] in ('03-Proxies','04-Apple') else c['target']) for c in chunks]
+                    assert [r['proxy'] for r in rules[-3:]]==['DIRECT','🎯Direct','✈️Final']
                 retry(providers)
                 retry(lambda:expect(state['nodes']))
                 before=state['node_requests']; state['nodes']=('Fixture-B','Fixture-C')

@@ -83,7 +83,18 @@ def render(chunks,url,fixture=None,source_prefix=None,auth=None):
 def split_profile(text):
     base, routes = text.split('rule-providers:\n', 1)
     overrides = ('rule-providers!:\n' + routes).replace('\nrules:\n','\nrules!:\n',1)
-    return base, '# OpenClash local/HTTP overwrite module. Bind to OpenClash-Loon-Base.yaml only.\n[YAML]\n' + overrides
+    overrides = overrides.replace('03-Proxies,Proxies','03-Proxies,DIRECT').replace('04-Apple,Apple','04-Apple,DIRECT').replace('MATCH,Proxies','MATCH,✈️Final')
+    header = """# Nexitally original subscription only. Keep the airport nodes, DNS, groups and icons.
+[YAML]
+profile:
+  store-selected: true
+proxy-groups+:
+  - name: wallet
+    type: select
+    include-all: true
+    icon: "{wallet_icon}"
+""".format(wallet_icon=ICONS['wallet'])
+    return base, header + overrides
 
 def render_stash(chunks):
     """Stash-only routing overlay. Keep base node providers and groups untouched."""
@@ -142,7 +153,7 @@ def main():
     if args.init_layout: write(layout_file,json.dumps(layout,ensure_ascii=False,indent=2)+'\n')
     base,module=split_profile(render(chunks,'https://replace-me.invalid/private-subscription'))
     write(ROOT/'OpenClash.template.yaml',base)
-    write(ROOT/'OpenClash-Loon-Rules.conf',module)
+    write(ROOT/'Nexitally.conf',module)
     write(ROOT/'Stash-Loon-Rules.stoverride',render_stash(chunks))
     write(ROOT/'conversion-report.tsv','行号\tLoon 原值\t等价网段（主机位归零）\n'+''.join(f'{i}\t{old}\t{new}\n' for i,old,new in normalized))
     out={'upstream_commit':sha,'routing_entries':len(rows),'rule_providers':len(chunks),'provider_entries':sum(len(c['records']) for c in chunks),'by_type':dict(collections.Counter(r[0] for r in rows)),'unconverted':0,'normalized_networks':len(normalized)}
