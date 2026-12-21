@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['build.py', 'verify.py', 'layout.json', '.github/workflows/sync.yml']
+    paths: ['build.py', 'verify.py', 'layout.json', 'icons.json', '.github/workflows/sync.yml']
 permissions:
   contents: write
 concurrency:
@@ -37,11 +37,12 @@ jobs:
           gzip -d mihomo.gz
           chmod +x mihomo
           curl -fsSLo Country.mmdb --retry 3 https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/geoip.metadb
-          python3 "${GITHUB_WORKSPACE}/verify.py" ./mihomo ./Country.mmdb
+          curl -fsSLo OpenClash-YAML.rb --retry 3 https://raw.githubusercontent.com/vernesong/OpenClash/e553e82e01c697aefbe1555261a503f425e00ccd/luci-app-openclash/root/usr/share/openclash/YAML.rb
+          OPENCLASH_YAML_RB="${RUNNER_TEMP}/OpenClash-YAML.rb" python3 "${GITHUB_WORKSPACE}/verify.py" ./mihomo ./Country.mmdb
       - name: Publish verified rule changes
         shell: bash
         run: |
-          git add rules/ conversion-report.tsv manifest.json OpenClash.template.yaml
+          git add rules/ conversion-report.tsv manifest.json OpenClash.template.yaml OpenClash-Loon-Rules.conf
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

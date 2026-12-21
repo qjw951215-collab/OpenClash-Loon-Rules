@@ -1,9 +1,21 @@
 # OpenClash Loon Rules
-把 [Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 的 `Loon-Rule.txt` 转成 OpenClash（Mihomo）可读的规则集，保留原匹配次序及策略目标。不修改原仓库。
 
-- [订阅配置模板](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/OpenClash.template.yaml)：完整 YAML，不是覆写。这个公开文件只有占位订阅地址，不可当作个人订阅直接导入。实际使用在本地将 `proxy-providers.airport.url` 替换为原始机场链接，保留 URL 的完整编码后再导入。不要把填好的文件提交到 GitHub。OpenClash 若代管 DNS，沿用路由器原有设置。
-- 28 份远程规则集拆分自当前 Loon 快照，两条 GEOIP 与一条最终兜底保留在主配置末尾；[manifest.json](manifest.json) 记录来源提交及条数。[conversion-report.tsv](conversion-report.tsv) 记录四处等价网段规范化。可选 Loon 插件不属于主规则；它的 HTTP Rewrite 和 MitM 不纳入。
-- 仅一个机场 provider，23 个策略组都能直接手选更新后的节点。`wallet` 单独选择出口；`🎯Direct` 在首次运行时默认选择 `DIRECT`，保留手选其他节点。无额外地区组、无固定 SOCKS5、无代理节点凭据。
-- GitHub Actions 每 6 小时检查一次 Loon 最新提交，转换后由 Mihomo 验证再更新同一路径。若出现不能等价转换的规则、新策略组或分段顺序变化，保留上一版并在失败任务给出报告；需要重新生成主配置来采用结构变化。GitHub 调度不保证准点。
-- 当机场返回开启订阅的提示而非节点时，先在机场后台开启窗口再更新；链接关闭期间不会同步新节点。配置和规则验证不等于实体路由器实测。
-- [来源与许可](https://github.com/qjw951215-collab/Loon-Rules#来源与匹配顺序)；随仓库同步保留现有来源说明和许可证文件。仅使用 Loon 主规则，不合并机场分流规则。
+把 [Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 同步为 OpenClash（Mihomo）规则集。原 Loon 仓库不改，机场订阅不公开。
+
+## 两份文件分别导入
+
+1. **主配置 YAML**：[公开模板](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/OpenClash.template.yaml)只有策略组、原图标和一个节点订阅占位地址。把私下拿到的实际配置保存为 `OpenClash-Loon-Base.yaml`，从「配置文件管理」导入。主配置不含 `rules` 或 `rule-providers`；不要单独切换启用。
+2. **覆写模块订阅**：
+   ```text
+   https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/OpenClash-Loon-Rules.conf
+   ```
+   到 OpenClash 的「覆写模块」添加「订阅链接」，匹配配置填 **`/etc/openclash/config/OpenClash-Loon-Base.yaml`**（以实际上传的完整路径为准），不要选 `all`。只对这份配置启用本模块，避免与其他整表覆写叠加。保存、选用主配置后重启 OpenClash。
+3. 策略组选择真正的机场节点。若机场返回需在后台开启「订阅获取」的提示，先开启后再下载。路由器仍使用原有 DNS 和插件设置。
+
+覆写仅注入 `rule-providers` 和 `rules`，不改节点订阅、组名、图标或出口选择。覆写文件含 28 个规则集的引用与完整顺序、两个 GEOIP 和最终兜底；规则数据由 Mihomo 定期刷新。所有组从同一个机场手动选节点；`wallet` 独立，`🎯Direct` 默认直连。
+
+## 同步与验证
+
+- GitHub Actions 每 6 小时检查 Loon 最新版本；先转换，再通过 OpenClash 覆写引擎与 Mihomo 验证，然后才发布。规则结构不兼容时保留上一版并生成报告。
+- [来源与条数](manifest.json)；[规范化记录](conversion-report.tsv)；[原来源与许可](https://github.com/qjw951215-collab/Loon-Rules#来源与匹配顺序)。不纳入 Loon 的改写或 MitM 插件。
+- 模块使用 OpenClash 的 [`[YAML]` 覆写格式](https://github.com/vernesong/OpenClash/blob/master/.github/skills/openclash-user-guide/16-overwrite-module-format.md)。主配置不公开机场凭据，实际使用的主 YAML 请勿提交至仓库。旧版 OpenClash 若没有「覆写模块 → 订阅链接」，不能直接按这套方式导入。

@@ -7,6 +7,8 @@ UPSTREAM=f'https://api.github.com/repos/{OWNER}/Loon-Rules/commits/main'
 RAW=f'https://raw.githubusercontent.com/{OWNER}/Loon-Rules'
 GROUPS='Proxies Netflix HBO DisneyPlus YouTube Bahamut Bilibili MyTVSuper AI Telegram Crypto Steam Epic Xbox PlayStation Microsoft Scholar Apple Google Tiktok 🎯Direct ✈️Final wallet'.split()
 TARGETS=set(GROUPS+['DIRECT','REJECT'])
+ICONS=json.loads((ROOT/'icons.json').read_text())
+assert set(ICONS)==set(GROUPS)
 DOMAIN={'DOMAIN','DOMAIN-SUFFIX','DOMAIN-KEYWORD','DOMAIN-WILDCARD'}
 IPS={'IP-CIDR':4,'IP-CIDR6':6}
 FIXED_GEO=[('GEOIP','CN','DIRECT','no-resolve'),('GEOIP','CN','🎯Direct')]
@@ -66,8 +68,9 @@ def render(chunks,url,fixture=None,source_prefix=None,auth=None):
     q=lambda s:json.dumps(s,ensure_ascii=False)
     cfg=['# Private profile if an upstream subscription URL is filled in.','mixed-port: 7890','mode: rule','log-level: warning','ipv6: true','geo-auto-update: true','geo-update-interval: 48','profile:','  store-selected: true','proxy-providers:','  airport:','    type: http','    url: '+q(url),'    path: ./proxy_provider/loon-bridge-airport.yaml','    proxy: DIRECT','    interval: '+('2' if fixture else '3600'),'    header:','      User-Agent: ["mihomo"]','    health-check:','      enable: false','proxy-groups:']
     for name in GROUPS:
-        cfg+=['  - name: '+q(name),'    type: select','    use: [airport]']
+        cfg+=['  - name: '+q(name),'    type: select','    use: [airport]','    icon: '+q(ICONS[name])]
         if name=='🎯Direct': cfg+=['    proxies: [DIRECT]']
+    if auth: cfg += ['external-controller: '+q(auth[0]), 'secret: '+q(auth[1])]
     cfg+=['rule-providers:']
     for c in chunks:
         name=c['name']; base=source_prefix or f'https://raw.githubusercontent.com/{OWNER}/OpenClash-Loon-Rules/main'
@@ -75,8 +78,12 @@ def render(chunks,url,fixture=None,source_prefix=None,auth=None):
     cfg+=['rules:']
     cfg+=['  - '+q('RULE-SET,'+c['name']+','+c['target']) for c in chunks]
     cfg+=['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q('MATCH,✈️Final')]
-    if auth: cfg += ['external-controller: '+q(auth[0]), 'secret: '+q(auth[1])]
     return '\n'.join(cfg)+'\n'
+def split_profile(text):
+    base, routes = text.split('rule-providers:\n', 1)
+    overrides = ('rule-providers!:\n' + routes).replace('\nrules:\n','\nrules!:\n',1)
+    return base, '# OpenClash local/HTTP overwrite module. Bind to OpenClash-Loon-Base.yaml only.\n[YAML]\n' + overrides
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source',type=pathlib.Path)
@@ -110,7 +117,9 @@ def main():
         pathlib.Path(name).chmod(0o644); pathlib.Path(name).replace(path)
     for c in chunks: write(folder/(c['name']+'.list'),'\n'.join(c['records'])+'\n')
     if args.init_layout: write(layout_file,json.dumps(layout,ensure_ascii=False,indent=2)+'\n')
-    write(ROOT/'OpenClash.template.yaml',render(chunks,'https://replace-me.invalid/private-subscription'))
+    base,module=split_profile(render(chunks,'https://replace-me.invalid/private-subscription'))
+    write(ROOT/'OpenClash.template.yaml',base)
+    write(ROOT/'OpenClash-Loon-Rules.conf',module)
     write(ROOT/'conversion-report.tsv','行号\tLoon 原值\t等价网段（主机位归零）\n'+''.join(f'{i}\t{old}\t{new}\n' for i,old,new in normalized))
     out={'upstream_commit':sha,'routing_entries':len(rows),'rule_providers':len(chunks),'provider_entries':sum(len(c['records']) for c in chunks),'by_type':dict(collections.Counter(r[0] for r in rows)),'unconverted':0,'normalized_networks':len(normalized)}
     write(ROOT/'manifest.json',json.dumps(out,ensure_ascii=False,indent=2)+'\n')

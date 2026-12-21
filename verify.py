@@ -1,12 +1,34 @@
 #!/usr/bin/env python3
 """Verify rule-provider parsing and node refresh through Mihomo's local API."""
-import hashlib, http.server, json, pathlib, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
+import hashlib, http.server, json, os, pathlib, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
 import build
 ROOT=pathlib.Path(__file__).resolve().parent
 def download(url):
     request=urllib.request.Request(url,headers={'Authorization':'Bearer fixture-test'})
     with urllib.request.urlopen(request,timeout=3) as response:
         return json.load(response)
+def merge(home,base,module):
+    cfg_file=home/'config.yaml'; cfg_file.write_text(base)
+    section=module.split('\n[YAML]\n',1)[1]
+    yfile=home/'overwrite.yaml'; yfile.write_text(section)
+    manifest=home/'overwrite-lines'
+    manifest.write_text(f'M Loon-Rules\nY {yfile}\n')
+    engine=os.environ.get('OPENCLASH_YAML_RB')
+    if not engine: raise RuntimeError('Set OPENCLASH_YAML_RB to the official OpenClash YAML.rb')
+    ruby=os.environ.get('RUBY','ruby')
+    cmd=[ruby,'-ryaml','-rjson','-rripper','-r',engine,'-e']
+    inspect='puts JSON.generate(YAML.load_file(ARGV[0]))'
+    before=json.loads(subprocess.check_output(cmd+[inspect,str(cfg_file)],text=True))
+    assert 'rules' not in before and 'rule-providers' not in before
+    run=subprocess.run(cmd+['YAML.overwrite_run(ARGV[0],ARGV[1])',str(cfg_file),str(manifest)],capture_output=True,text=True,check=True)
+    assert '[Error]' not in run.stdout,run.stdout
+    after=json.loads(subprocess.check_output(cmd+[inspect,str(cfg_file)],text=True))
+    assert set(after)-set(before)=={'rules','rule-providers'}
+    assert {k:after[k] for k in before}==before
+    all_groups={g['name']:g for g in after['proxy-groups']}
+    assert {n:g['icon'] for n,g in all_groups.items()}==build.ICONS
+    return cfg_file
+
 def verify(binary,mmdb):
     manifest=json.loads((ROOT/'manifest.json').read_text())
     chunks=json.loads((ROOT/'layout.json').read_text())
@@ -33,7 +55,8 @@ def verify(binary,mmdb):
         (home/'Country.mmdb').write_bytes(mmdb.read_bytes())
         source=f'http://127.0.0.1:{server.server_port}'
         cfg=build.render(chunks,source+'/nodes.yaml',fixture=True,source_prefix=source,auth=(api,'fixture-test')).replace('mixed-port: 7890','mixed-port: 0')
-        path=home/'config.yaml'; path.write_text(cfg)
+        base,module=build.split_profile(cfg)
+        path=merge(home,base,module)
         cmd=[str(binary),'-d',str(home),'-f',str(path)]
         lint=subprocess.run(cmd+['-t'],capture_output=True,text=True,timeout=30)
         if lint.returncode: raise RuntimeError(lint.stdout+lint.stderr)
