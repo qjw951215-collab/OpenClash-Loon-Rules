@@ -12,6 +12,7 @@ proxy-providers:
     type: http
     url: "https://replace-me.invalid/private-subscription"
     path: ./proxy_provider/loon-bridge-airport.yaml
+    proxy: DIRECT
     interval: 3600
     header:
       User-Agent: ["mihomo"]
@@ -93,6 +94,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-01-AI.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/01-AI.list"
@@ -100,6 +102,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-02-wallet.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/02-wallet.list"
@@ -107,6 +110,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-03-Proxies.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/03-Proxies.list"
@@ -114,6 +118,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-04-Apple.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/04-Apple.list"
@@ -121,6 +126,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-05-REJECT.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/05-REJECT.list"
@@ -128,6 +134,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-06-DIRECT.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/06-DIRECT.list"
@@ -135,6 +142,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-07-Direct.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/07-Direct.list"
@@ -142,6 +150,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-08-Scholar.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/08-Scholar.list"
@@ -149,6 +158,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-09-MyTVSuper.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/09-MyTVSuper.list"
@@ -156,6 +166,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-10-Crypto.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/10-Crypto.list"
@@ -163,6 +174,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-11-AI.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/11-AI.list"
@@ -170,6 +182,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-12-Direct.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/12-Direct.list"
@@ -177,6 +190,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-13-YouTube.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/13-YouTube.list"
@@ -184,6 +198,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-14-Google.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/14-Google.list"
@@ -191,6 +206,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-15-Netflix.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/15-Netflix.list"
@@ -198,6 +214,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-16-Telegram.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/16-Telegram.list"
@@ -205,6 +222,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-17-Steam.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/17-Steam.list"
@@ -212,6 +230,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-18-Epic.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/18-Epic.list"
@@ -219,6 +238,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-19-Xbox.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/19-Xbox.list"
@@ -226,6 +246,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-20-PlayStation.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/20-PlayStation.list"
@@ -233,6 +254,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-21-HBO.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/21-HBO.list"
@@ -240,6 +262,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-22-DisneyPlus.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/22-DisneyPlus.list"
@@ -247,6 +270,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-23-Bahamut.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/23-Bahamut.list"
@@ -254,6 +278,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-24-Bilibili.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/24-Bilibili.list"
@@ -261,6 +286,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-25-Microsoft.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/25-Microsoft.list"
@@ -268,6 +294,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-26-Tiktok.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/26-Tiktok.list"
@@ -275,6 +302,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-27-Proxies.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/27-Proxies.list"
@@ -282,6 +310,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
+    proxy: DIRECT
     path: ./rule_provider/loon-bridge-28-Direct.list
     interval: 3600
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/28-Direct.list"
