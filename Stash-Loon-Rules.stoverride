@@ -1,6 +1,11 @@
 name: Loon 分流 · Stash
-desc: 同步 Loon 分流，只替换规则，不修改机场、节点或策略组。
-rule-providers:
+desc: 奶昔原订阅专用，追加 wallet，替换规则与规则集，保留原节点和策略组。
+proxy-groups: #!append
+  - name: wallet
+    type: select
+    include-all: true
+    icon: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/icons/wallet.png"
+rule-providers: #!replace
   loon-stash-01-AI:
     behavior: classical
     format: text
@@ -144,8 +149,8 @@ rule-providers:
 rules: #!replace
   - "RULE-SET,loon-stash-01-AI,AI"
   - "RULE-SET,loon-stash-02-wallet,wallet"
-  - "RULE-SET,loon-stash-03-Proxies,Proxies"
-  - "RULE-SET,loon-stash-04-Apple,Apple"
+  - "RULE-SET,loon-stash-03-Proxies,DIRECT"
+  - "RULE-SET,loon-stash-04-Apple,DIRECT"
   - "RULE-SET,loon-stash-05-REJECT,REJECT"
   - "RULE-SET,loon-stash-06-DIRECT,DIRECT"
   - "RULE-SET,loon-stash-07-Direct,🎯Direct"
@@ -172,4 +177,4 @@ rules: #!replace
   - "RULE-SET,loon-stash-28-Direct,🎯Direct"
   - "GEOIP,CN,DIRECT,no-resolve"
   - "GEOIP,CN,🎯Direct"
-  - "MATCH,Proxies"
+  - "MATCH,✈️Final"

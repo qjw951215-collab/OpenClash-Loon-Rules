@@ -20,7 +20,11 @@ https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Nex
 https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride
 ```
 
-在 Stash「覆写 → ＋ → 从 URL 添加」使用上面这条，不要导入 OpenClash 的 `.conf`。此覆写与 OpenClash 共享同一套规则，只替换规则列表，不创建或覆盖策略组，不更改节点与图标。主配置须已有同名策略组（包括小写 `wallet`、`🎯Direct` 和 `Proxies`）；可以搭配已含 22 个组的无规则主配置。启用时不要和其他整表分流覆写叠加。 [Stash 覆写格式](https://stash.wiki/en/configuration/override)
+适用于奶昔原始订阅（已有 AI、Proxies、🎯Direct、✈️Final 等组）。若已单独添加 wallet，请先停用旧钱包覆写，避免同名。推荐 Stash 5.1 或更高版本。
+
+在 Stash「覆写 → ＋ → 从 URL 添加」导入上方地址。已订阅时更新覆写并重新载入配置。不要叠加其他整表规则覆写。追加 wallet 手选组，保留机场节点和原组图标。完整替换规则及规则集。01-AI 优先，03 推送与 04 普通 Apple 直连，兜底走 ✈️Final。请分别为 AI 和 wallet 选择节点。停用此覆写并重新载入即可恢复机场规则。
+
+[Stash 覆写格式](https://stash.wiki/en/configuration/override)
 
 ## 同步与验证
 

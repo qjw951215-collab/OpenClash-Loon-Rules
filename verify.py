@@ -35,11 +35,14 @@ def merge(home,base,module):
 def verify_stash(chunks):
     stanza=ROOT/'Stash-Loon-Rules.stoverride'
     text=stanza.read_text()
-    assert 'rules: #!replace' in text.splitlines()
+    assert text == build.render_stash(chunks)
+    for directive in ('rules: #!replace','rule-providers: #!replace','proxy-groups: #!append'):
+        assert text.splitlines().count(directive)==1
     ruby=os.environ.get('RUBY','ruby')
     exported=subprocess.check_output([ruby,'-ryaml','-rjson','-e','puts JSON.generate(YAML.load_file(ARGV[0]))',str(stanza)],text=True)
     stash=json.loads(exported)
-    assert set(stash)=={'name','desc','rules','rule-providers'}
+    assert set(stash)=={'name','desc','rules','rule-providers','proxy-groups'}
+    assert stash['proxy-groups']==[dict(name='wallet',type='select',icon=build.ICONS['wallet'],**{'include-all':True})]
     prefix='loon-stash-'
     assert list(stash['rule-providers'])==[prefix+c['name'] for c in chunks]
     for c in chunks:
@@ -49,7 +52,8 @@ def verify_stash(chunks):
         assert p['behavior']=='classical' and p['format']=='text' and p['interval']==3600
         assert p['url']==f'https://raw.githubusercontent.com/{build.OWNER}/OpenClash-Loon-Rules/main/rules/{name}.list'
     expected=[f"RULE-SET,{prefix+c['name']},{c['target']}" for c in chunks]
-    assert stash['rules']==expected+['GEOIP,CN,DIRECT,no-resolve','GEOIP,CN,🎯Direct',f'MATCH,{build.OUTBOUND_FALLBACK}']
+    expected[2:4]=['RULE-SET,loon-stash-03-Proxies,DIRECT','RULE-SET,loon-stash-04-Apple,DIRECT']
+    assert stash['rules']==expected+['GEOIP,CN,DIRECT,no-resolve','GEOIP,CN,🎯Direct','MATCH,✈️Final']
     print(f"Stash YAML verified: {len(chunks)} cited rule providers, matching rule order; base groups and nodes untouched.")
 
 def verify(binary,mmdb):

@@ -97,12 +97,17 @@ proxy-groups+:
     return base, header + overrides
 
 def render_stash(chunks):
-    """Stash-only routing overlay. Keep base node providers and groups untouched."""
+    """Stash-only routing overlay. Append wallet to the original Nexitally groups."""
     q=lambda s:json.dumps(s,ensure_ascii=False)
     cfg = [
         'name: Loon 分流 · Stash',
-        'desc: 同步 Loon 分流，只替换规则，不修改机场、节点或策略组。',
-        'rule-providers:',
+        'desc: 奶昔原订阅专用，追加 wallet，替换规则与规则集，保留原节点和策略组。',
+        'proxy-groups: #!append',
+        '  - name: wallet',
+        '    type: select',
+        '    include-all: true',
+        '    icon: '+q(ICONS['wallet']),
+        'rule-providers: #!replace',
     ]
     for c in chunks:
         name=c['name']
@@ -114,8 +119,10 @@ def render_stash(chunks):
             '    interval: 3600',
         ]
     cfg += ['rules: #!replace']
-    cfg += ['  - '+q('RULE-SET,loon-stash-'+c['name']+','+c['target']) for c in chunks]
-    cfg += ['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q(f'MATCH,{OUTBOUND_FALLBACK}')]
+    for c in chunks:
+        target = 'DIRECT' if c['name'] in ('03-Proxies','04-Apple') else c['target']
+        cfg.append('  - '+q('RULE-SET,loon-stash-'+c['name']+','+target))
+    cfg += ['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q('MATCH,✈️Final')]
     return '\n'.join(cfg)+'\n'
 
 def main():
