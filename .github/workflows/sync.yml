@@ -1,0 +1,49 @@
+name: Sync Loon rules for OpenClash
+on:
+  schedule:
+    - cron: '19 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['build.py', 'verify.py', 'layout.json', '.github/workflows/sync.yml']
+permissions:
+  contents: write
+concurrency:
+  group: sync-loon-rules
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert one pinned Loon snapshot
+        run: python3 build.py --report /tmp/loon-sync-exceptions.tsv
+      - name: Save exceptions when conversion blocks publication
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loon-sync-exceptions
+          path: /tmp/loon-sync-exceptions.tsv
+          if-no-files-found: ignore
+      - name: Verify with Mihomo
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "${RUNNER_TEMP}"
+          curl -fsSLo mihomo.gz --retry 3 https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1-v1.19.35.gz
+          echo '9380a643f794c115f4ac25ee6a78267e88992290222dea2b3e3523ae5e622ccb  mihomo.gz' | sha256sum -c -
+          gzip -d mihomo.gz
+          chmod +x mihomo
+          curl -fsSLo Country.mmdb --retry 3 https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/geoip.metadb
+          python3 "${GITHUB_WORKSPACE}/verify.py" ./mihomo ./Country.mmdb
+      - name: Publish verified rule changes
+        shell: bash
+        run: |
+          git add rules/ conversion-report.tsv manifest.json OpenClash.template.yaml
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync verified Loon routing snapshot'
+          git push origin HEAD:main
