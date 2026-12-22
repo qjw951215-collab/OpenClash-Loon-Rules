@@ -96,12 +96,12 @@
     "target": "Bilibili"
   },
   {
-    "name": "25-Microsoft",
-    "target": "Microsoft"
-  },
-  {
     "name": "26-Tiktok",
     "target": "Tiktok"
+  },
+  {
+    "name": "25-Microsoft",
+    "target": "Microsoft"
   },
   {
     "name": "27-Proxies",

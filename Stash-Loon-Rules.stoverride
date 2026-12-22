@@ -126,15 +126,15 @@ rule-providers: #!replace
     format: text
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/24-Bilibili.list"
     interval: 3600
-  loon-stash-25-Microsoft:
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/25-Microsoft.list"
-    interval: 3600
   loon-stash-26-Tiktok:
     behavior: classical
     format: text
     url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/26-Tiktok.list"
+    interval: 3600
+  loon-stash-25-Microsoft:
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/rules/25-Microsoft.list"
     interval: 3600
   loon-stash-27-Proxies:
     behavior: classical
@@ -171,8 +171,8 @@ rules: #!replace
   - "RULE-SET,loon-stash-22-DisneyPlus,DisneyPlus"
   - "RULE-SET,loon-stash-23-Bahamut,Bahamut"
   - "RULE-SET,loon-stash-24-Bilibili,Bilibili"
-  - "RULE-SET,loon-stash-25-Microsoft,Microsoft"
   - "RULE-SET,loon-stash-26-Tiktok,Tiktok"
+  - "RULE-SET,loon-stash-25-Microsoft,Microsoft"
   - "RULE-SET,loon-stash-27-Proxies,Proxies"
   - "RULE-SET,loon-stash-28-Direct,🎯Direct"
   - "GEOIP,CN,DIRECT,no-resolve"

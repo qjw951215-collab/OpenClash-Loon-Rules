@@ -60,7 +60,9 @@ def assemble(rows):
         records=list(it)
         # Omit policy only, preserve all flags including no-resolve.
         rules=[','.join(r[:2]+r[3:]) for r in records]
-        label=f'{index:02d}-'+re.sub('[^A-Za-z0-9]','',target)
+        # Keep published filenames when Loon puts TikTok before Microsoft.
+        number={'Tiktok':26,'Microsoft':25}.get(target,index)
+        label=f'{number:02d}-'+re.sub('[^A-Za-z0-9]','',target)
         chunks.append(dict(name=label,target=target,records=rules))
         previous.extend(tuple(a[:2]+[target]+a[2:]) for line in rules for a in [line.split(',')])
     if previous!=rows[:-3]: raise AssertionError('Rule order or policy changed.')
