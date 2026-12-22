@@ -2,11 +2,11 @@
 
 ## 项目与订阅总目录
 
-**整套分流**　按客户端选一个入口。Stash 和 OpenClash 需要主配置已有奶昔同名策略组，并预留 `wallet` 给覆写添加。覆写会替换原分流规则和规则集。
+**整套分流**　按客户端选一个入口。Stash 可使用独立策略组覆写适配其他兼容机场；分流覆写仍追加 `wallet`。OpenClash 保持原要求（已有奶昔同名策略组，且没有 `wallet`）。分流覆写会替换原分流规则和规则集。
 
 | 客户端 | 订阅或配置 | 使用说明 |
 | --- | --- | --- |
-| Stash | [覆写链接](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride) | [导入覆写](#stash-覆写) |
+| Stash | [分流覆写](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride) · [独立策略组覆写](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Nexitally-Groups.stoverride) | [导入覆写](#stash-覆写) |
 | OpenClash | [覆写模块链接](https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Nexitally.conf) | [导入模块](#openclash-module) |
 | Loon | [远程配置示例](https://raw.githubusercontent.com/qjw951215-collab/Loon-Rules/main/Remote.txt) · [本地规则](https://raw.githubusercontent.com/qjw951215-collab/Loon-Rules/main/Loon-Rule.txt) | [选择一种方式](https://github.com/qjw951215-collab/Loon-Rules) |
 
@@ -57,9 +57,22 @@ https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Nex
 https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Loon-Rules.stoverride
 ```
 
-适用于奶昔原始订阅（已有 AI、Proxies、🎯Direct、✈️Final 等组）。若已单独添加 wallet，请先停用旧钱包覆写，避免同名。推荐 Stash 5.1 或更高版本。
+单独使用时适用于奶昔原始订阅（已有 AI、Proxies、🎯Direct、✈️Final 等组）。其他机场可配合下方独立策略组覆写使用。若已单独添加 wallet，请先停用旧钱包覆写，避免同名。使用通用策略组覆写需要 Stash 5.1 或更高版本。
 
 在 Stash「覆写 → ＋ → 从 URL 添加」导入上方地址。已订阅时更新覆写并重新载入配置。不要叠加其他整表规则覆写。追加 wallet 手选组，保留机场节点和原组图标。完整替换规则及规则集。01-AI 优先，03 推送与 04 普通 Apple 直连，兜底走 ✈️Final。请分别为 AI 和 wallet 选择节点。停用此覆写并重新载入即可恢复机场规则。
+
+### Stash 独立策略组覆写（其他机场也可用）
+
+```text
+https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Stash-Nexitally-Groups.stoverride
+```
+
+直接在 Stash 添加兼容的机场原订阅，无需把私人订阅地址填写到本仓库，也不需要在线转换兼容的订阅。启用两份覆写，按以下顺序从上到下排列：
+
+1. 奶昔策略组 · 通用 Stash：仅完全替换原策略组，复用奶昔原来的 22 组、名称、图标、顺序与组间引用；不写入任何机场节点、节点提供器或分流规则。`include-all: true` 自动纳入当前配置的顶层节点及节点提供器；🎯Direct 仍优先提供 DIRECT。
+2. Loon 分流 · Stash：保持原链接与文件不变，继续替换规则及规则集，并追加 wallet，最终共 23 组。
+
+换机场时，只需要切换 Stash 主配置并更新/重新载入，保留这两份覆写。原机场规则如果引用已移除的策略组，必须搭配兼容的分流覆写；不要单独启用策略组覆写后继续使用依赖旧组名的规则。停用或调整其他会完全替换策略组的本地覆写；仅追加本地节点的覆写可以保留，链式代理的前置节点名称需要在当前配置中存在。兼容性依赖于 Stash 能解析的新机场节点协议与订阅格式。
 
 [Stash 覆写格式](https://stash.wiki/en/configuration/override)
 

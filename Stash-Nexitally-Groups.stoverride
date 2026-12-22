@@ -1,0 +1,112 @@
+name: 奶昔策略组 · 通用 Stash
+desc: 仅替换策略组及图标；自动加载当前配置节点及节点提供器，与原 Loon 分流覆写独立。
+proxy-groups: #!replace
+  - name: "Proxies"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Proxy.png"
+    include-all: true
+  - name: "Netflix"
+    type: select
+    icon: "https://rawstatic.com/Semporia/Hand-Painted-icon/master/Universal/Netflix.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "HBO"
+    type: select
+    icon: "https://raw.githubusercontent.com/mjk0108/surge-icon/main/HBO_Max.png.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "DisneyPlus"
+    type: select
+    icon: "https://www.naiixi.com/DisneyPlus.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "YouTube"
+    type: select
+    icon: "https://rawstatic.com/Semporia/Hand-Painted-icon/master/Google_Suite/YouTube.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Bahamut"
+    type: select
+    icon: "https://rawstatic.com/mutu5012/Script-rule-icon/main/icon/lige47/lige47/bahamute.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Bilibili"
+    type: select
+    icon: "https://rawstatic.com/mutu5012/Script-rule-icon/main/icon/lige47/lige47/bilibili.png"
+    proxies: ["🎯Direct", "Proxies"]
+    include-all: true
+  - name: "MyTVSuper"
+    type: select
+    icon: "https://www.naiixi.com/images/myTVSUPER.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "AI"
+    type: select
+    icon: "https://raw.githubusercontent.com/mutu5012/Script-rule-icon/main/icon/fmz200/chxm1023/ChatGPT4.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Telegram"
+    type: select
+    icon: "https://rawstatic.com/Semporia/Hand-Painted-icon/master/Social_Media/Telegram.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Crypto"
+    type: select
+    icon: "https://www.naiixi.com/Crypto.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Steam"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/steam.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Epic"
+    type: select
+    icon: "https://www.naiixi.com/Epic.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Xbox"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Xbox.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "PlayStation"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/PlayStation_1.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Microsoft"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Microsoft.png"
+    proxies: ["🎯Direct", "Proxies"]
+    include-all: true
+  - name: "Scholar"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Scholar.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Apple"
+    type: select
+    icon: "https://rawstatic.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png"
+    proxies: ["🎯Direct", "Proxies"]
+    include-all: true
+  - name: "Google"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/google.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "Tiktok"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/TikTok_1.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
+  - name: "🎯Direct"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Direct.png"
+    proxies: ["DIRECT", "Proxies"]
+    include-all: true
+  - name: "✈️Final"
+    type: select
+    icon: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Final.png"
+    proxies: ["Proxies", "🎯Direct"]
+    include-all: true
