@@ -64,9 +64,13 @@ def verify(binary,mmdb):
     assert names.index('01-AI') < names.index('05-REJECT') < names.index('06-DIRECT')
     reject = (ROOT/'rules/05-REJECT.list').read_text().splitlines()
     assert 'DOMAIN-KEYWORD,-reading-ad.qznovelvod.com' in reject
+    assert 'DOMAIN-KEYWORD,-ad-sign.byteimg.com' in reject
     for line in reject:
         kind, value = line.split(',')[:2]
-        for host in ('v5-reading-video.qznovelvod.com', 'p3-novel-sign.byteimg.com', 'api.openai.com', 'guzzoni.apple.com'):
+        for host in ('v5-reading-video.qznovelvod.com', 'p3-novel-sign.byteimg.com',
+                     'p99-novel-sign.byteimg.com', 'is.snssdk.com',
+                     'api3-normal-sinfonlinea.fqnovel.com', 'api5-normal-sinfonlinea.fqnovel.com',
+                     'api.openai.com', 'guzzoni.apple.com'):
             if kind == 'DOMAIN-KEYWORD':
                 assert value not in host, (line, host)
             elif kind == 'DOMAIN-SUFFIX':
