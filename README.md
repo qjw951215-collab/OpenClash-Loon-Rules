@@ -22,7 +22,7 @@
 
 AdGuard Home 可单独订阅[去广告清单](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-Stash-AdBlock/main/AdGuardHome.txt)。
 
-**维护规则**　[Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 每天计划从 [Shadowrocket-AI](https://github.com/qjw951215-collab/Shadowrocket-AI)、[stable-wallet-rules](https://github.com/qjw951215-collab/stable-wallet-rules)（`stash` 分支）、[Shadowrocket-Stash-AdBlock](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock) 和 [Shadowrocket-CN](https://github.com/qjw951215-collab/Shadowrocket-CN) 拉取规则。本仓库每 6 小时检查一次 Loon 的更新，校验通过后发布给 Stash 和 OpenClash。
+**维护规则**　[Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) 计划每 4 小时从 [Shadowrocket-AI](https://github.com/qjw951215-collab/Shadowrocket-AI)、[stable-wallet-rules](https://github.com/qjw951215-collab/stable-wallet-rules)（`stash` 分支）、[Shadowrocket-Stash-AdBlock](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock)、[shadowrocket-tiktok](https://github.com/qjw951215-collab/shadowrocket-tiktok) 和 [Shadowrocket-CN](https://github.com/qjw951215-collab/Shadowrocket-CN) 拉取规则。本仓库每 4 小时检查一次 Loon 的更新，校验通过后发布给 Stash 和 OpenClash。
 
 [查看 Loon 同步记录](https://github.com/qjw951215-collab/Loon-Rules/actions/workflows/sync.yml) · [查看本仓库同步记录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules/actions/workflows/sync.yml)
 
@@ -65,6 +65,6 @@ https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Sta
 
 ## 同步与验证
 
-- GitHub Actions 每 6 小时检查 Loon 最新版本；先转换，再通过 OpenClash 覆写引擎与 Mihomo 验证，然后才发布。规则结构不兼容时保留上一版并生成报告。
+- GitHub Actions 每 4 小时检查 Loon 最新版本，计划于北京时间 02:23、06:23、10:23、14:23、18:23、22:23 运行。先转换，再通过 OpenClash 覆写引擎与 Mihomo 验证，然后才发布。规则结构不兼容时保留上一版并生成报告。
 - [来源与条数](manifest.json)；[规范化记录](conversion-report.tsv)；[原来源与许可](https://github.com/qjw951215-collab/Loon-Rules#来源与匹配顺序)。不纳入 Loon 的改写或 MitM 插件。
 - 模块使用 OpenClash 的 [`[YAML]` 覆写格式](https://github.com/vernesong/OpenClash/blob/master/.github/skills/openclash-user-guide/16-overwrite-module-format.md)。主配置不公开机场凭据，实际使用的主 YAML 请勿提交至仓库。旧版 OpenClash 若没有「覆写模块 → 订阅链接」，不能直接按这套方式导入。
