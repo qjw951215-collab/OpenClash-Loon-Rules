@@ -1,11 +1,11 @@
 {
   "upstream_commit": "ca6bed549f50885e377af245fbfd78cff8879e2b",
-  "routing_entries": 19052,
+  "routing_entries": 19069,
   "rule_providers": 28,
-  "provider_entries": 19049,
+  "provider_entries": 19066,
   "by_type": {
-    "DOMAIN": 10548,
-    "DOMAIN-SUFFIX": 7996,
+    "DOMAIN": 10557,
+    "DOMAIN-SUFFIX": 8004,
     "DOMAIN-KEYWORD": 279,
     "IP-CIDR": 152,
     "IP-CIDR6": 73,
@@ -14,5 +14,7 @@
     "FINAL": 1
   },
   "unconverted": 0,
-  "normalized_networks": 4
+  "normalized_networks": 4,
+  "tiktok_provider_additions": 17,
+  "tiktok_inline_exceptions": 3
 }
