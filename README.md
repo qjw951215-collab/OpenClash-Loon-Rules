@@ -76,6 +76,14 @@ https://raw.githubusercontent.com/qjw951215-collab/OpenClash-Loon-Rules/main/Sta
 
 [Stash 覆写格式](https://stash.wiki/en/configuration/override)
 
+## TikTok 登录和视频分流
+
+OpenClash 与 Stash 的整套分流复用现有 `Tiktok` 策略组。更新原覆写并刷新 `26-Tiktok` 规则集即可，无需新建组。使用规则模式，测试时在该组固定同一个可用节点。
+
+- `26-Tiktok` 在 Microsoft 之前匹配，补充海外服务与验证、账号资源、视频 CDN 别名。只匹配指定的域名或子域，保留其他 `edgesuite.net` 服务的原策略。
+- 在广告拒绝之后、国内直连之前，对 `tiktokcdn.com.wsdvs.com`、`tiktokcdn.com.w.kunlunsl.com`、`ttlivecdn.com.wsdvs.com` 及其子域单独分流。其他使用相同 CDN 的请求保持原策略。不要整体代理 `snssdk.com`、`byteimg.com`、`ttwebview.com` 或 `ibytedapm.com`。
+- 这些补充由本仓库生成，不改上游 Loon。来源参考 [Netify](https://www.netify.ai/resources/applications/tiktok)、[公开域名样本](https://github.com/Salad360/tiktok-domains/blob/main/domains.txt) 和 [DNS 记录](https://dnsrepo.noc.org/?domain=v3.tiktokcdn.com.)。只有客户端识别到相应主机名时才会命中，域名分流测试不代表实际 App 登录或播放成功。
+
 ## 同步与验证
 
 - GitHub Actions 每 4 小时检查 Loon 最新版本，计划于北京时间 02:23、06:23、10:23、14:23、18:23、22:23 运行。先转换，再通过 OpenClash 覆写引擎与 Mihomo 验证，然后才发布。规则结构不兼容时保留上一版并生成报告。

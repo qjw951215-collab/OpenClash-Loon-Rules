@@ -7,6 +7,53 @@ def download(url):
     request=urllib.request.Request(url,headers={'Authorization':'Bearer fixture-test'})
     with urllib.request.urlopen(request,timeout=3) as response:
         return json.load(response)
+def check_domain_routes(routes):
+    """Check first host match without DNS, IP lookups or network access."""
+    from fnmatch import fnmatchcase
+    entries = []
+    for route in routes:
+        kind, value, policy, *_ = route.split(',') + [None]
+        if kind == 'RULE-SET':
+            name = value.removeprefix('loon-stash-')
+            for line in (ROOT / 'rules' / (name + '.list')).read_text().splitlines():
+                k, v = line.split(',')[:2]
+                if k.startswith('DOMAIN'):
+                    entries.append((k, v.lower(), policy))
+        elif kind.startswith('DOMAIN'):
+            entries.append((kind, value.lower(), policy))
+
+    def first(host):
+        for kind, value, policy in entries:
+            if ((kind == 'DOMAIN' and host == value)
+                    or (kind == 'DOMAIN-SUFFIX' and (host == value or host.endswith('.' + value)))
+                    or (kind == 'DOMAIN-KEYWORD' and value in host)
+                    or (kind == 'DOMAIN-WILDCARD' and fnmatchcase(host, value))):
+                return policy
+
+    cases = {
+        'Tiktok': [*build.TIKTOK_HOSTS, *build.TIKTOK_SUFFIXES,
+                   'act.sgsnssdk.com', 'direct.frontier-alisg-v3.sg-central.byteglb.com',
+                   'passport-alisg.byteoversea.com', 'verify-sg.byteoversea.com',
+                   'api16-core-useast5.tiktokv.us', 'api-m.tiktok.com',
+                   'www.tiktok.com', 'v16m.tiktokcdn.com', 'v16m.tiktokcdn-us.com',
+                   'v3.tiktokcdn.com.w.kunlunsl.com', 'pull-flv-f1.tiktokcdn.com.wsdvs.com',
+                   'pull-flv-l1-sg01.ttlivecdn.com.wsdvs.com', 'v16-vcheckout.muscdn.com.edgesuite.net'],
+        'DIRECT': ['www.douyin.com', 'is.snssdk.com', 'www.fqnovel.com',
+                   'v5-reading-video.qznovelvod.com', 'p3-novel-sign.byteimg.com',
+                   'example.wsdvs.com', 'example.w.kunlunsl.com',
+                   'lf3-short.ibytedapm.com', 'example.ttwebview.com'],
+        'Microsoft': ['example.edgesuite.net', 'other.byteoversea.com.edgesuite.net'],
+        'AI': ['guzzoni.apple.com', 'api.openai.com', 'apple-relay.cloudflare.com'],
+        'REJECT': ['ads.tiktok.com', 'pangolin16.sgsnssdk.com',
+                   'p6-ad-sign.byteimg.com', 'v5-reading-ad.qznovelvod.com'],
+    }
+    for policy, hosts in cases.items():
+        for host in hosts:
+            actual = first(host)
+            assert actual == policy, (host, actual, policy)
+    print('Domain routing probes passed:', sum(map(len, cases.values())))
+
+
 def merge(home,base,module):
     cfg_file=home/'config.yaml'; cfg_file.write_text(base)
     section=module.split('\n[YAML]\n',1)[1]
@@ -28,6 +75,7 @@ def merge(home,base,module):
     assert after['proxy-groups'][:-1]==before['proxy-groups']
     assert after['rules'][2:4]==['RULE-SET,03-Proxies,DIRECT','RULE-SET,04-Apple,DIRECT']
     assert after['rules'][-1]=='MATCH,✈️Final' and 'old' not in after['rule-providers']
+    check_domain_routes(after['rules'])
     all_groups={g['name']:g for g in after['proxy-groups']}
     assert {n:g['icon'] for n,g in all_groups.items() if n!='✈️Final'}==build.ICONS
     return cfg_file
@@ -53,6 +101,8 @@ def verify_stash(chunks):
         assert p['url']==f'https://raw.githubusercontent.com/{build.OWNER}/OpenClash-Loon-Rules/main/rules/{name}.list'
     expected=[f"RULE-SET,{prefix+c['name']},{c['target']}" for c in chunks]
     expected[2:4]=['RULE-SET,loon-stash-03-Proxies,DIRECT','RULE-SET,loon-stash-04-Apple,DIRECT']
+    expected[5:5] = ['DOMAIN-SUFFIX,' + d + ',Tiktok' for d in build.TIKTOK_EARLY]
+    check_domain_routes(stash['rules'])
     assert stash['rules']==expected+['GEOIP,CN,DIRECT,no-resolve','GEOIP,CN,🎯Direct','MATCH,✈️Final']
     print(f"Stash YAML verified: {len(chunks)} cited rule providers, matching rule order; base groups and nodes untouched.")
 
@@ -138,7 +188,9 @@ def verify(binary,mmdb):
                         total+=count
                     assert total==manifest['provider_entries']
                     rules=download(base+'/rules')['rules']
-                    assert [(r['payload'],r['proxy']) for r in rules[:-3]]==[(c['name'],'DIRECT' if c['name'] in ('03-Proxies','04-Apple') else c['target']) for c in chunks]
+                    expected = [(c['name'], 'DIRECT' if c['name'] in ('03-Proxies','04-Apple') else c['target']) for c in chunks]
+                    expected[5:5] = [(d, 'Tiktok') for d in build.TIKTOK_EARLY]
+                    assert [(r['payload'],r['proxy']) for r in rules[:-3]] == expected
                     assert [r['proxy'] for r in rules[-3:]]==['DIRECT','🎯Direct','✈️Final']
                 retry(providers)
                 retry(lambda:expect(state['nodes']))

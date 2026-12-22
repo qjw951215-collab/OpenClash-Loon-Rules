@@ -14,6 +14,49 @@ IPS={'IP-CIDR':4,'IP-CIDR6':6}
 FIXED_GEO=[('GEOIP','CN','DIRECT','no-resolve'),('GEOIP','CN','🎯Direct')]
 FINAL=('FINAL','✈️Final')
 OUTBOUND_FALLBACK='Proxies'
+# Narrow TikTok additions for the two consumers of the translated lists.
+# Do not take over shared parent domains (e.g. edgekey.net or snssdk.com).
+TIKTOK_SUFFIXES = (
+    'byteglb.com', 'sgsnssdk.com', 'ttoversea.net', 'bytefcdn-ttpeu.com',
+    'muscdn.com.akamaized.net', 'muscdn.com.edgesuite.net',
+    'ttlivecdn.com.c.worldfcdn.com', 'ttlivecdn.com.c.bytefcdn-oversea.com',
+)
+TIKTOK_HOSTS = (
+    'verify-sg.byteoversea.com.edgesuite.net',
+    'verification-va.byteoversea.com.edgesuite.net',
+    'sf16-passport-sg.ibytedtos.com.edgekey.net',
+    'sf16-passport-va.ibytedtos.com.edgekey.net',
+    'sf16-security-va.ibytedtos.com.edgekey.net',
+    'p16-security-sg.ibyteimg.com.edgesuite.net',
+    'p16-security-va.ibyteimg.com.edgesuite.net',
+    'v16.byteoversea.com.edgesuite.net',
+    'v16-tcscdn.byteoversea.com.edgekey.net',
+)
+# These CDN aliases would otherwise hit 06-DIRECT before 26-Tiktok.
+# Keep 05-REJECT ahead of them and leave the shared CDN suffixes alone.
+TIKTOK_EARLY = ('tiktokcdn.com.wsdvs.com', 'tiktokcdn.com.w.kunlunsl.com',
+                'ttlivecdn.com.wsdvs.com')
+
+def add_tiktok_domains(rows):
+    pos = max(i for i, row in enumerate(rows) if row[2:3] == ('Tiktok',)) + 1
+    existing = set(rows)
+    extra = []
+    for kind, hosts in [('DOMAIN-SUFFIX', TIKTOK_SUFFIXES), ('DOMAIN', TIKTOK_HOSTS)]:
+        for host in hosts:
+            rule = (kind, host, 'Tiktok')
+            if rule not in existing:
+                extra.append(rule)
+                existing.add(rule)
+    return rows[:pos] + extra + rows[pos:]
+
+def provider_routes(chunks, prefix=''):
+    for chunk in chunks:
+        if chunk['name'] == '06-DIRECT':
+            for suffix in TIKTOK_EARLY:
+                yield f'DOMAIN-SUFFIX,{suffix},Tiktok'
+        target = 'DIRECT' if chunk['name'] in ('03-Proxies','04-Apple') else chunk['target']
+        yield f"RULE-SET,{prefix}{chunk['name']},{target}"
+
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'loon-openclash-rule-sync'}),timeout=30) as r:
         data=r.read(5_000_001)
@@ -79,13 +122,13 @@ def render(chunks,url,fixture=None,source_prefix=None,auth=None):
         name=c['name']; base=source_prefix or f'https://raw.githubusercontent.com/{OWNER}/OpenClash-Loon-Rules/main'
         cfg += ['  '+name+':','    type: http','    behavior: classical','    format: text','    proxy: DIRECT','    path: ./rule_provider/loon-bridge-'+name+'.list','    interval: 3600','    url: '+q(f'{base}/rules/{name}.list')]
     cfg+=['rules:']
-    cfg+=['  - '+q('RULE-SET,'+c['name']+','+c['target']) for c in chunks]
+    cfg+=['  - '+q(line) for line in provider_routes(chunks)]
     cfg+=['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q(f'MATCH,{OUTBOUND_FALLBACK}')]
     return '\n'.join(cfg)+'\n'
 def split_profile(text):
     base, routes = text.split('rule-providers:\n', 1)
     overrides = ('rule-providers!:\n' + routes).replace('\nrules:\n','\nrules!:\n',1)
-    overrides = overrides.replace('03-Proxies,Proxies','03-Proxies,DIRECT').replace('04-Apple,Apple','04-Apple,DIRECT').replace('MATCH,Proxies','MATCH,✈️Final')
+    overrides = overrides.replace('MATCH,Proxies','MATCH,✈️Final')
     header = """# Nexitally original subscription only. Keep the airport nodes, DNS, groups and icons.
 [YAML]
 profile:
@@ -121,9 +164,8 @@ def render_stash(chunks):
             '    interval: 3600',
         ]
     cfg += ['rules: #!replace']
-    for c in chunks:
-        target = 'DIRECT' if c['name'] in ('03-Proxies','04-Apple') else c['target']
-        cfg.append('  - '+q('RULE-SET,loon-stash-'+c['name']+','+target))
+    for line in provider_routes(chunks, 'loon-stash-'):
+        cfg.append('  - '+q(line))
     cfg += ['  - '+q('GEOIP,CN,DIRECT,no-resolve'),'  - '+q('GEOIP,CN,🎯Direct'),'  - '+q('MATCH,✈️Final')]
     return '\n'.join(cfg)+'\n'
 
@@ -145,6 +187,8 @@ def main():
     rows,exceptions,normalized=parse(source)
     args.report.write_text(issue_report(exceptions),encoding='utf-8')
     if exceptions: raise ValueError(f'{len(exceptions)} 条规则不能等价转换；请检查报告，保留已发布规则。')
+    upstream_count = len(rows)
+    rows = add_tiktok_domains(rows)
     chunks=assemble(rows)
     layout=[dict(name=c['name'],target=c['target']) for c in chunks]
     layout_file=ROOT/'layout.json'
@@ -166,6 +210,7 @@ def main():
     write(ROOT/'Stash-Loon-Rules.stoverride',render_stash(chunks))
     write(ROOT/'conversion-report.tsv','行号\tLoon 原值\t等价网段（主机位归零）\n'+''.join(f'{i}\t{old}\t{new}\n' for i,old,new in normalized))
     out={'upstream_commit':sha,'routing_entries':len(rows),'rule_providers':len(chunks),'provider_entries':sum(len(c['records']) for c in chunks),'by_type':dict(collections.Counter(r[0] for r in rows)),'unconverted':0,'normalized_networks':len(normalized)}
+    out.update(tiktok_provider_additions=len(rows)-upstream_count, tiktok_inline_exceptions=len(TIKTOK_EARLY))
     write(ROOT/'manifest.json',json.dumps(out,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__': main()
