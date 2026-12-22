@@ -19,7 +19,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Convert one pinned Loon snapshot
-        run: python3 build.py --report /tmp/loon-sync-exceptions.tsv
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream="$RUNNER_TEMP/loon-upstream"
+          git init --quiet "$upstream"
+          for attempt in 1 2 3; do
+            if timeout 60 git -C "$upstream" fetch --depth=1 --no-tags https://github.com/qjw951215-collab/Loon-Rules.git refs/heads/main; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
+          sha=$(git -C "$upstream" rev-parse --verify 'FETCH_HEAD^{commit}')
+          echo "Loon snapshot $sha"
+          git -C "$upstream" show "$sha:Loon-Rule.txt" > "$RUNNER_TEMP/Loon-Rule.txt"
+          python3 build.py --source "$RUNNER_TEMP/Loon-Rule.txt" --sha "$sha" --report /tmp/loon-sync-exceptions.tsv
       - name: Save exceptions when conversion blocks publication
         if: failure()
         uses: actions/upload-artifact@v4
