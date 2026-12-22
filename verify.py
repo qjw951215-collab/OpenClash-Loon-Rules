@@ -60,6 +60,19 @@ def verify(binary,mmdb):
     manifest=json.loads((ROOT/'manifest.json').read_text())
     chunks=json.loads((ROOT/'layout.json').read_text())
     verify_stash(chunks)
+    names = [item['name'] for item in chunks]
+    assert names.index('01-AI') < names.index('05-REJECT') < names.index('06-DIRECT')
+    reject = (ROOT/'rules/05-REJECT.list').read_text().splitlines()
+    assert 'DOMAIN-KEYWORD,-reading-ad.qznovelvod.com' in reject
+    for line in reject:
+        kind, value = line.split(',')[:2]
+        for host in ('v5-reading-video.qznovelvod.com', 'p3-novel-sign.byteimg.com', 'api.openai.com', 'guzzoni.apple.com'):
+            if kind == 'DOMAIN-KEYWORD':
+                assert value not in host, (line, host)
+            elif kind == 'DOMAIN-SUFFIX':
+                assert host != value and not host.endswith('.' + value), (line, host)
+            elif kind == 'DOMAIN':
+                assert host != value, (line, host)
     state={'nodes':('Fixture-A','Fixture-B'),'node_requests':0}
     class Fixture(http.server.BaseHTTPRequestHandler):
         def log_message(self,*a): pass
