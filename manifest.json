@@ -1,10 +1,10 @@
 {
-  "upstream_commit": "2883ca57081facdb3adcdc173919ab80fb038ef2",
-  "routing_entries": 18767,
+  "upstream_commit": "e49575dff5306798f1b398cdeec5d06268e6f2c4",
+  "routing_entries": 18806,
   "rule_providers": 28,
-  "provider_entries": 18764,
+  "provider_entries": 18803,
   "by_type": {
-    "DOMAIN": 10494,
+    "DOMAIN": 10533,
     "DOMAIN-SUFFIX": 7767,
     "DOMAIN-KEYWORD": 277,
     "IP-CIDR": 152,
