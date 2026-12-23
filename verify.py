@@ -31,6 +31,10 @@ def check_domain_routes(routes):
                 return policy
 
     cases = {
+        'wallet': ['web3.bitget.com', 'bopenapi.bgwapi.io', 'cdn.bitkeep.vip',
+                   'newshare.bwb.global', 'bkcode.vip', 'dt0q2gt1jpyrq.cloudfront.net',
+                   'api.bybit.com', 'stream.bybit.tr', 'api.bybit.kz', 'bybit.onelink.me',
+                   'id.kraken.com', 'm.krak.app', 'support.krak.app', 'www.payward.com'],
         'Tiktok': [*build.TIKTOK_HOSTS, *build.TIKTOK_SUFFIXES,
                    'act.sgsnssdk.com', 'direct.frontier-alisg-v3.sg-central.byteglb.com',
                    'passport-alisg.byteoversea.com', 'verify-sg.byteoversea.com',
@@ -51,6 +55,9 @@ def check_domain_routes(routes):
         for host in hosts:
             actual = first(host)
             assert actual == policy, (host, actual, policy)
+    for host in ('other.onelink.me', 'other.cloudfront.net', 'other.payward.com',
+                 'krak.app.example.org', 'notbybit.com'):
+        assert first(host) != 'wallet', host
     print('Domain routing probes passed:', sum(map(len, cases.values())))
 
 
