@@ -49,7 +49,11 @@ def check_domain_routes(routes):
         'Microsoft': ['example.edgesuite.net', 'other.byteoversea.com.edgesuite.net'],
         'AI': ['guzzoni.apple.com', 'api.openai.com', 'apple-relay.cloudflare.com'],
         'REJECT': ['ads.tiktok.com', 'pangolin16.sgsnssdk.com',
-                   'p6-ad-sign.byteimg.com', 'v5-reading-ad.qznovelvod.com'],
+                   'p6-ad-sign.byteimg.com', 'v5-reading-ad.qznovelvod.com',
+                   'v999-zone-reading-ad.qznovelvod.com', 'open.e.kuaishou.com',
+                   'open.e.kuaishou.cn', 'api.iegadp.qq.com', 'v70.adkwai.com',
+                   'lf99-ad-union-sdk.pglstatp-toutiao.com', 'test.wmzfylgdsz.com',
+                   'api-access.pangolin-sdk-toutiao3.com', 'test.pgdt.gtimg.cn'],
     }
     for policy, hosts in cases.items():
         for host in hosts:
@@ -58,6 +62,10 @@ def check_domain_routes(routes):
     for host in ('other.onelink.me', 'other.cloudfront.net', 'other.payward.com',
                  'krak.app.example.org', 'notbybit.com'):
         assert first(host) != 'wallet', host
+    for host in ('gecko.snssdk.com', 'www.kuaishou.com', 'foo.notadkwai.com',
+                 'api3-normal.zijieapi.com', 'v9-reading-video.qznovelvod.com',
+                 'p6-novel-sign.byteimg.com', 'example.gtimg.cn'):
+        assert first(host) != 'REJECT', host
     print('Domain routing probes passed:', sum(map(len, cases.values())))
 
 
