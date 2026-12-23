@@ -53,7 +53,11 @@ def check_domain_routes(routes):
                    'v999-zone-reading-ad.qznovelvod.com', 'open.e.kuaishou.com',
                    'open.e.kuaishou.cn', 'api.iegadp.qq.com', 'v70.adkwai.com',
                    'lf99-ad-union-sdk.pglstatp-toutiao.com', 'test.wmzfylgdsz.com',
-                   'api-access.pangolin-sdk-toutiao3.com', 'test.pgdt.gtimg.cn'],
+                   'api-access.pangolin-sdk-toutiao3.com', 'test.pgdt.gtimg.cn',
+                   'v99-other-reading-ad.dizgslb.com', 'ads3-normal-test.zijieapi.com',
+                   'ads5-normal-test.zijieapi.com', 'pangolin-zz.snssdk.com',
+                   'gromore.pangolin-sdk-toutiao.com.bytedns1.com',
+                   'ads5-normal-lf.zijieapi.com.c.dsa.cdnbuild.net', 'api.e.kuaishou.com'],
     }
     for policy, hosts in cases.items():
         for host in hosts:
@@ -64,7 +68,10 @@ def check_domain_routes(routes):
         assert first(host) != 'wallet', host
     for host in ('gecko.snssdk.com', 'www.kuaishou.com', 'foo.notadkwai.com',
                  'api3-normal.zijieapi.com', 'v9-reading-video.qznovelvod.com',
-                 'p6-novel-sign.byteimg.com', 'example.gtimg.cn'):
+                 'p6-novel-sign.byteimg.com', 'example.gtimg.cn',
+                 'v5-se-sjy-daily-reading-video.dizgslb.com','api5-normal-test.zijieapi.com',
+                 'ads3-normal-test.zijieapi.com.example.net','is-lq.snssdk.com',
+                 'image.w.cdngslb.com','static.bytedns1.com','security.snssdk.com'):
         assert first(host) != 'REJECT', host
     print('Domain routing probes passed:', sum(map(len, cases.values())))
 
@@ -122,6 +129,7 @@ def verify_stash(chunks):
     print(f"Stash YAML verified: {len(chunks)} cited rule providers, matching rule order; base groups and nodes untouched.")
 
 def verify(binary,mmdb):
+    from fnmatch import fnmatchcase
     manifest=json.loads((ROOT/'manifest.json').read_text())
     chunks=json.loads((ROOT/'layout.json').read_text())
     verify_stash(chunks)
@@ -138,6 +146,8 @@ def verify(binary,mmdb):
                      'api.openai.com', 'guzzoni.apple.com'):
             if kind == 'DOMAIN-KEYWORD':
                 assert value not in host, (line, host)
+            elif kind == 'DOMAIN-WILDCARD':
+                assert not fnmatchcase(host, value), (line, host)
             elif kind == 'DOMAIN-SUFFIX':
                 assert host != value and not host.endswith('.' + value), (line, host)
             elif kind == 'DOMAIN':
