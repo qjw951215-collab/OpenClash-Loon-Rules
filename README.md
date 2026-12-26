@@ -30,7 +30,6 @@ AdGuard Home 可单独订阅[去广告清单](https://raw.githubusercontent.com/
 
 **工具与应用**
 
-- [订阅转换器](https://github.com/qjw951215-collab/Adaptive-Subscriptions) · 合并 Clash / Mihomo 配置，按需补充策略组。
 - [Stash 磁贴](https://github.com/qjw951215-collab/Stash-Cards) · 查看服务连通性、节点和出口地区。
 - [LibreTV iOS](https://github.com/qjw951215-collab/LibreTV-iOS) · iPhone 和 iPad 视频播放器。
 

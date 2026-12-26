@@ -15,7 +15,6 @@
 | [Loon-Rules](https://github.com/qjw951215-collab/Loon-Rules) | **核心整合规则**，从五个专项来源合并 | 每 4 小时，01:53 起 · [记录](https://github.com/qjw951215-collab/Loon-Rules/actions/workflows/sync.yml) |
 | [OpenClash-Loon-Rules](https://github.com/qjw951215-collab/OpenClash-Loon-Rules) | **统一维护入口**，转换 Loon 快照供 Stash / OpenClash 使用 | 每 4 小时，02:23 起 · [记录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules/actions/workflows/sync.yml) |
 | [Stash-Cards](https://github.com/qjw951215-collab/Stash-Cards) | Stash 磁贴和图标 | 按需维护 |
-| [Adaptive-Subscriptions](https://github.com/qjw951215-collab/Adaptive-Subscriptions) | 动态订阅转换器 | 完整保留现有部署与代码；不检查私人生成链接 |
 | [LibreTV-iOS](https://github.com/qjw951215-collab/LibreTV-iOS) | 独立应用 | 按原项目维护；不变更代码 |
 
 定时任务的计划顺序为专项来源 → Loon 整合 → OpenClash / Stash 转换 → 链接巡检（02:43 起，每 4 小时）。GitHub 定时任务可能延迟、跳过，实际依赖不是强制串行。OpenClash 转换使用固定 Loon commit 快照，原有校验与失败保留上一版的机制维持不变。
