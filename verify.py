@@ -34,7 +34,7 @@ def check_domain_routes(routes):
         'wallet': ['web3.bitget.com', 'bopenapi.bgwapi.io', 'cdn.bitkeep.vip',
                    'newshare.bwb.global', 'bkcode.vip', 'dt0q2gt1jpyrq.cloudfront.net',
                    'api.bybit.com', 'stream.bybit.tr', 'api.bybit.kz', 'bybit.onelink.me',
-                   'id.kraken.com', 'm.krak.app', 'support.krak.app', 'www.payward.com'],
+                   'id.kraken.com', 'm.krak.app', 'support.krak.app', 'www.payward.com', 'test.sub.payward.com'],
         'Tiktok': [*build.TIKTOK_HOSTS, *build.TIKTOK_SUFFIXES,
                    'act.sgsnssdk.com', 'direct.frontier-alisg-v3.sg-central.byteglb.com',
                    'passport-alisg.byteoversea.com', 'verify-sg.byteoversea.com',
@@ -63,7 +63,7 @@ def check_domain_routes(routes):
         for host in hosts:
             actual = first(host)
             assert actual == policy, (host, actual, policy)
-    for host in ('other.onelink.me', 'other.cloudfront.net', 'other.payward.com',
+    for host in ('other.onelink.me', 'other.cloudfront.net', 'notpayward.com', 'payward.com.example.org',
                  'krak.app.example.org', 'notbybit.com'):
         assert first(host) != 'wallet', host
     for host in ('gecko.snssdk.com', 'www.kuaishou.com', 'foo.notadkwai.com',
