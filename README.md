@@ -26,12 +26,13 @@ AdGuard Home 可单独订阅[去广告清单](https://raw.githubusercontent.com/
 
 [查看 Loon 同步记录](https://github.com/qjw951215-collab/Loon-Rules/actions/workflows/sync.yml) · [查看本仓库同步记录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules/actions/workflows/sync.yml)
 
+**统一维护入口**　[维护总表与更新顺序](maintenance/README.md) · [公开订阅路径登记表](maintenance/subscription-registry.json) · [旧链接巡检记录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules/actions/workflows/subscription-audit.yml)。巡检每 4 小时运行，检查现有公开链接及同步状态，不改任何规则或机场订阅。
+
 **工具与应用**
 
 - [订阅转换器](https://github.com/qjw951215-collab/Adaptive-Subscriptions) · 合并 Clash / Mihomo 配置，按需补充策略组。
 - [Stash 磁贴](https://github.com/qjw951215-collab/Stash-Cards) · 查看服务连通性、节点和出口地区。
 - [LibreTV iOS](https://github.com/qjw951215-collab/LibreTV-iOS) · iPhone 和 iPad 视频播放器。
-- [华为与荣耀谷歌安装器](https://github.com/qjw951215-collab/Huawei-Honor-Google-Installer) · Android 谷歌服务安装工具。
 
 ---
 

@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "owner": "qjw951215-collab",
+  "groups": [
+    {
+      "repository": "Apple-ai",
+      "branch": "main",
+      "paths": [
+        "AppleAI.stoverride",
+        "AppleIntelligence.yaml",
+        "SiriAI-base.list",
+        "SiriAI.stoverride",
+        "SiriAI.yaml",
+        "Stash.yaml",
+        "assets/apple-intelligence.png"
+      ]
+    },
+    {
+      "repository": "Apple-ai",
+      "branch": "openclash",
+      "paths": [
+        "AppleAI.stoverride",
+        "AppleIntelligence.yaml",
+        "SiriAI-base.list",
+        "SiriAI.stoverride",
+        "SiriAI.yaml",
+        "Stash.yaml",
+        "assets/apple-intelligence.png"
+      ]
+    },
+    {
+      "repository": "Shadowrocket-AI",
+      "branch": "main",
+      "paths": [
+        "AppleAI.sgmodule"
+      ]
+    },
+    {
+      "repository": "Shadowrocket-Stash-AdBlock",
+      "branch": "main",
+      "paths": [
+        "AdBlockLite.sgmodule",
+        "AdBlockLite.stoverride",
+        "AdGuardHome.txt",
+        "assets/adblock.png",
+        "assets/adblock.svg"
+      ]
+    },
+    {
+      "repository": "Stash-Cards",
+      "branch": "main",
+      "paths": [
+        "card.js",
+        "icons/apple.png",
+        "icons/bahamut.png",
+        "icons/bilibili.png",
+        "icons/bitcoin.png",
+        "icons/bitget.png",
+        "icons/bybit.png",
+        "icons/cards.png",
+        "icons/cards.svg",
+        "icons/direct.png",
+        "icons/disney.png",
+        "icons/epicgames.png",
+        "icons/final.png",
+        "icons/google.png",
+        "icons/googlescholar.png",
+        "icons/hbo.png",
+        "icons/krak.png",
+        "icons/microsoft.png",
+        "icons/netflix.png",
+        "icons/openai.png",
+        "icons/playstation.png",
+        "icons/route.png",
+        "icons/steam.png",
+        "icons/telegram.png",
+        "icons/tiktok.png",
+        "icons/tv.png",
+        "icons/xbox.png",
+        "icons/youtube.png",
+        "ip.js",
+        "v3/Cards.stoverride",
+        "v3/card.js",
+        "v3/icons/apple.png",
+        "v3/icons/bahamut.png",
+        "v3/icons/bilibili.png",
+        "v3/icons/bitget.png",
+        "v3/icons/bybit.png",
+        "v3/icons/disney.png",
+        "v3/icons/epicgames.png",
+        "v3/icons/google.png",
+        "v3/icons/googlescholar.png",
+        "v3/icons/krak.png",
+        "v3/icons/microsoft.png",
+        "v3/icons/netflix.png",
+        "v3/icons/openai.png",
+        "v3/icons/playstation.png",
+        "v3/icons/steam.png",
+        "v3/icons/telegram.png",
+        "v3/icons/tiktok.png",
+        "v3/icons/tv.png",
+        "v3/icons/xbox.png",
+        "v3/icons/youtube.png",
+        "v3/ip.js",
+        "v3/wallet.js"
+      ]
+    },
+    {
+      "repository": "stable-wallet-rules",
+      "branch": "main",
+      "paths": [
+        "override.js",
+        "prepend.yaml",
+        "rules.yaml",
+        "wallet-auto.stoverride"
+      ]
+    },
+    {
+      "repository": "stable-wallet-rules",
+      "branch": "shadowrocket",
+      "paths": [
+        "wallet.srmodule"
+      ]
+    },
+    {
+      "repository": "stable-wallet-rules",
+      "branch": "stash",
+      "paths": [
+        "wallet-auto.stoverride"
+      ]
+    },
+    {
+      "repository": "Shadowrocket-CN",
+      "branch": "main",
+      "paths": [
+        "ChinaDirect.sgmodule",
+        "ChinaDirect.stoverride",
+        "ChinaDirect.yaml"
+      ]
+    },
+    {
+      "repository": "shadowrocket-tiktok",
+      "branch": "main",
+      "paths": [
+        "Stash.html",
+        "TikTok.conf",
+        "TikTok.list",
+        "TikTok.sgmodule",
+        "TikTok.srmodule",
+        "TikTok.stoverride",
+        "ios/TikTok.scriptable"
+      ]
+    },
+    {
+      "repository": "Loon-Rules",
+      "branch": "main",
+      "paths": [
+        "Add-Group.txt",
+        "Loon-Rule.txt",
+        "Optional-Ads.plugin",
+        "Remote.txt",
+        "rules/01-AI.list",
+        "rules/02-wallet.list",
+        "rules/03-Proxies.list",
+        "rules/04-Apple.list",
+        "rules/05-REJECT.list",
+        "rules/06-DIRECT.list",
+        "rules/07-Direct.list",
+        "rules/08-Scholar.list",
+        "rules/09-MyTVSuper.list",
+        "rules/10-Crypto.list",
+        "rules/11-AI.list",
+        "rules/12-Direct.list",
+        "rules/13-YouTube.list",
+        "rules/14-Google.list",
+        "rules/15-Netflix.list",
+        "rules/16-Telegram.list",
+        "rules/17-Steam.list",
+        "rules/18-Epic.list",
+        "rules/19-Xbox.list",
+        "rules/20-PlayStation.list",
+        "rules/21-HBO.list",
+        "rules/22-DisneyPlus.list",
+        "rules/23-Bahamut.list",
+        "rules/24-Bilibili.list",
+        "rules/25-Microsoft.list",
+        "rules/26-Tiktok.list",
+        "rules/27-Proxies.list",
+        "rules/28-Direct.list",
+        "rules/29-DIRECT.list",
+        "rules/30-Direct.list",
+        "source/AdBlockLite.sgmodule",
+        "source/AppleAI.sgmodule",
+        "source/ChinaDirect.sgmodule",
+        "source/ChinaExtra.list",
+        "source/TikTok.srmodule",
+        "source/base.txt",
+        "source/wallet-auto.stoverride"
+      ]
+    },
+    {
+      "repository": "OpenClash-Loon-Rules",
+      "branch": "main",
+      "paths": [
+        "Nexitally.conf",
+        "OpenClash.template.yaml",
+        "Stash-Loon-Rules.stoverride",
+        "Stash-Nexitally-Groups.stoverride",
+        "icons/wallet.png",
+        "rules/01-AI.list",
+        "rules/02-wallet.list",
+        "rules/03-Proxies.list",
+        "rules/04-Apple.list",
+        "rules/05-REJECT.list",
+        "rules/06-DIRECT.list",
+        "rules/07-Direct.list",
+        "rules/08-Scholar.list",
+        "rules/09-MyTVSuper.list",
+        "rules/10-Crypto.list",
+        "rules/11-AI.list",
+        "rules/12-Direct.list",
+        "rules/13-YouTube.list",
+        "rules/14-Google.list",
+        "rules/15-Netflix.list",
+        "rules/16-Telegram.list",
+        "rules/17-Steam.list",
+        "rules/18-Epic.list",
+        "rules/19-Xbox.list",
+        "rules/20-PlayStation.list",
+        "rules/21-HBO.list",
+        "rules/22-DisneyPlus.list",
+        "rules/23-Bahamut.list",
+        "rules/24-Bilibili.list",
+        "rules/25-Microsoft.list",
+        "rules/26-Tiktok.list",
+        "rules/27-Proxies.list",
+        "rules/28-Direct.list"
+      ]
+    },
+    {
+      "repository": "OpenClash-Loon-Rules",
+      "branch": "stash-groups",
+      "paths": [
+        "Stash-Nexitally-Groups.stoverride"
+      ]
+    },
+    {
+      "repository": "LibreTV-iOS",
+      "branch": "main",
+      "paths": [
+        "sources/open-sources.json",
+        "sources/open-vod.json",
+        "sources/sintel.json",
+        "sources/tears-of-steel.json"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "repository": "Apple-ai",
+      "file": "stash.yml",
+      "name": "Update Stash",
+      "interval_hours": 4
+    },
+    {
+      "repository": "Shadowrocket-AI",
+      "file": "shadowrocket.yml",
+      "name": "Update Shadowrocket",
+      "interval_hours": 24
+    },
+    {
+      "repository": "Shadowrocket-Stash-AdBlock",
+      "file": "update.yml",
+      "name": "Update ad rules",
+      "interval_hours": 4
+    },
+    {
+      "repository": "Shadowrocket-CN",
+      "file": "update.yml",
+      "name": "Update China Direct",
+      "interval_hours": 4
+    },
+    {
+      "repository": "shadowrocket-tiktok",
+      "file": "update.yml",
+      "name": "Sync TikTok",
+      "interval_hours": 4
+    },
+    {
+      "repository": "Loon-Rules",
+      "file": "sync.yml",
+      "name": "Sync Loon rules",
+      "interval_hours": 4
+    },
+    {
+      "repository": "OpenClash-Loon-Rules",
+      "file": "sync.yml",
+      "name": "Sync Loon rules for OpenClash",
+      "interval_hours": 4
+    }
+  ]
+}

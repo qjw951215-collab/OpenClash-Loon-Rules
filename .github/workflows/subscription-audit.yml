@@ -1,0 +1,27 @@
+name: Audit public subscription links
+on:
+  schedule:
+    - cron: '43 2,6,10,14,18,22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/subscription-audit.yml'
+      - 'maintenance/**'
+permissions:
+  contents: read
+concurrency:
+  group: subscription-link-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test audit logic
+        run: python3 -m unittest discover -s maintenance -p 'test_*.py' -v
+      - name: Check public links and sync status
+        run: python3 maintenance/subscription_audit.py
