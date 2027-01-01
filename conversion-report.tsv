@@ -1,5 +1,5 @@
 行号	Loon 原值	等价网段（主机位归零）
-19375	IP-CIDR,108.168.174.0/16,Proxies,no-resolve	IP-CIDR,108.168.0.0/16,Proxies,no-resolve
-19378	IP-CIDR,174.37.243.0/16,Proxies,no-resolve	IP-CIDR,174.37.0.0/16,Proxies,no-resolve
-19383	IP-CIDR,75.126.150.0/16,Proxies,no-resolve	IP-CIDR,75.126.0.0/16,Proxies,no-resolve
-19384	IP-CIDR,69.171.235.0/16,Proxies,no-resolve	IP-CIDR,69.171.0.0/16,Proxies,no-resolve
+20311	IP-CIDR,108.168.174.0/16,Proxies,no-resolve	IP-CIDR,108.168.0.0/16,Proxies,no-resolve
+20314	IP-CIDR,174.37.243.0/16,Proxies,no-resolve	IP-CIDR,174.37.0.0/16,Proxies,no-resolve
+20319	IP-CIDR,75.126.150.0/16,Proxies,no-resolve	IP-CIDR,75.126.0.0/16,Proxies,no-resolve
+20320	IP-CIDR,69.171.235.0/16,Proxies,no-resolve	IP-CIDR,69.171.0.0/16,Proxies,no-resolve
