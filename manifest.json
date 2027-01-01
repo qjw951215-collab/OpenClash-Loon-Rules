@@ -1,10 +1,10 @@
 {
-  "upstream_commit": "60485f5ecb5dc9fb585540752523bb1a56bcbcca",
-  "routing_entries": 21676,
+  "upstream_commit": "6e83d61ed92149fe57b4c8ae23ad0b5dc2ba2ea1",
+  "routing_entries": 21680,
   "rule_providers": 28,
-  "provider_entries": 21673,
+  "provider_entries": 21677,
   "by_type": {
-    "DOMAIN": 12101,
+    "DOMAIN": 12105,
     "DOMAIN-SUFFIX": 9063,
     "DOMAIN-KEYWORD": 279,
     "DOMAIN-WILDCARD": 5,
