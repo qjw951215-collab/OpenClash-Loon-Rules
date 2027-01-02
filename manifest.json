@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "16866ed5a281cfdda79ee4d6a0ca3e716cbee3fb",
-  "routing_entries": 21686,
+  "upstream_commit": "615f9638ad073c8a5d9afa997d42c53e50366d52",
+  "routing_entries": 20701,
   "rule_providers": 28,
-  "provider_entries": 21683,
+  "provider_entries": 20698,
   "by_type": {
-    "DOMAIN": 12111,
-    "DOMAIN-SUFFIX": 9063,
+    "DOMAIN": 12067,
+    "DOMAIN-SUFFIX": 8122,
     "DOMAIN-KEYWORD": 279,
     "DOMAIN-WILDCARD": 5,
     "IP-CIDR": 152,

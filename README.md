@@ -87,6 +87,7 @@ OpenClash 与 Stash 的整套分流复用现有 `Tiktok` 策略组。更新原�
 ## 同步与验证
 
 - GitHub Actions 每 4 小时检查 Loon 最新版本，计划于北京时间 02:23、06:23、10:23、14:23、18:23、22:23 运行。先转换，再通过 OpenClash 覆写引擎与 Mihomo 验证，然后才发布。规则结构不兼容时保留上一版并生成报告。
+- 2027-01-02：按维护者要求同步撤回上游新增的 AWAvenue 去广告规则，保留原订阅链接、其他来源、配置及保护例外。更新后的实际命中以客户端日志为准。
 - [来源与条数](manifest.json)；[规范化记录](conversion-report.tsv)；[原来源与许可](https://github.com/qjw951215-collab/Loon-Rules#来源与匹配顺序)。不纳入 Loon 的改写或 MitM 插件。
 - 模块使用 OpenClash 的 [`[YAML]` 覆写格式](https://github.com/vernesong/OpenClash/blob/master/.github/skills/openclash-user-guide/16-overwrite-module-format.md)。主配置不公开机场凭据，实际使用的主 YAML 请勿提交至仓库。旧版 OpenClash 若没有「覆写模块 → 订阅链接」，不能直接按这套方式导入。
 
